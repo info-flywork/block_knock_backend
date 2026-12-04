@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "message": null,
+  "data": {
+    "items": [
+      {"id": "coins_1000", "product_id": "com.example.blockknock.coins1000", "coins": 1000, "price_label": "₺49,99", "tag": "starter", "highlighted": false},
+      {"id": "coins_3000", "product_id": "com.example.blockknock.coins3000", "coins": 3000, "price_label": "₺119,99", "tag": "popular", "highlighted": true},
+      {"id": "coins_8000", "product_id": "com.example.blockknock.coins8000", "coins": 8000, "price_label": "₺249,99", "tag": "best_value", "highlighted": true}
+    ]
+  }
+}

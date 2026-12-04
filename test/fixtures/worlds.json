@@ -1,0 +1,1 @@
+{"status": "success", "message": null, "data": [{"id": "w1", "number": 1, "code": "park", "level_count": 20, "required_stars": 0, "reward_item_id": "cannon_tomato"}, {"id": "w2", "number": 2, "code": "beach", "level_count": 20, "required_stars": 40, "reward_item_id": null}]}

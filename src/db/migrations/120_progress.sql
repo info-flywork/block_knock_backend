@@ -1,0 +1,40 @@
+-- progress modülü (blok 120): bölüm ilerlemesi + deneme olayları (ham + kırpılmış değerler).
+CREATE TABLE level_progress (
+  user_id CHAR(36) NOT NULL,
+  level_id VARCHAR(16) NOT NULL,
+  stars TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  best_percent TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  plays INT UNSIGNED NOT NULL DEFAULT 0,
+  first_passed_at DATETIME(3) NULL,
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (user_id, level_id),
+  KEY ix_level_progress_level (level_id),
+  CONSTRAINT fk_level_progress_user_id FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_level_progress_level_id FOREIGN KEY (level_id) REFERENCES levels (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE level_attempts (
+  user_id CHAR(36) NOT NULL,
+  attempt_id VARCHAR(64) NOT NULL,
+  level_id VARCHAR(16) NOT NULL,
+  reported_percent INT NOT NULL,
+  reported_balls_left INT NOT NULL,
+  reported_combo_count INT NOT NULL,
+  reported_tnt_count INT NOT NULL,
+  reported_gold_count INT NOT NULL,
+  reported_cleared TINYINT(1) NOT NULL,
+  percent TINYINT UNSIGNED NOT NULL,
+  balls_left SMALLINT UNSIGNED NOT NULL,
+  combo_count SMALLINT UNSIGNED NOT NULL,
+  tnt_count SMALLINT UNSIGNED NOT NULL,
+  gold_count SMALLINT UNSIGNED NOT NULL,
+  cleared TINYINT(1) NOT NULL,
+  clipped TINYINT(1) NOT NULL DEFAULT 0,
+  stars TINYINT UNSIGNED NOT NULL,
+  passed TINYINT(1) NOT NULL,
+  coins_awarded INT UNSIGNED NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (user_id, attempt_id),
+  KEY ix_level_attempts_user_time (user_id, created_at),
+  KEY ix_level_attempts_level (level_id, created_at),
+  CONSTRAINT fk_level_attempts_user_id FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

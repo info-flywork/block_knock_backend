@@ -1,0 +1,143 @@
+'use strict';
+
+const { createPlayerRepository } = require('./repository');
+const { conflict, notFound } = require('../../core/errors');
+
+/**
+ * Oyuncu kaydı (cihaz kullanıcısı başına bir), cüzdan (sunucuda yetkili coin + para defteri), sahip olunan / kuşanılan öğeler, açılan dünyalar, görülen blok türleri, eğitim bayrağı. Coin değiştiren her işlem bu servisin kilitli yardımcılarından geçer. — iş kuralları (design.json behavior). register.js `deps.player` olarak kaydeder.
+ * @param {import('../../container').Container} deps
+ */
+function createService(deps) {
+  const repo = createPlayerRepository(deps.db);
+  const STARTING_COINS = 0; // uygulamanın GameConfig başlangıç bakiyesi
+
+  /** Kayıt yoksa varsayılanlarla oluşturur (INSERT IGNORE — yarışa dayanıklı); conn verilirse onun transaction'ında */
+  async function ensurePlayer(userId, conn) {
+    const run = async (c) => {
+      if (await repo.find(userId, c)) return;
+      const [world, level, defaults] = await Promise.all([
+        deps.catalog.firstWorld(), deps.catalog.firstLevel(), deps.catalog.defaultOwnedItemIds(),
+      ]);
+      const inserted = await repo.insertPlayer({
+        userId, coins: STARTING_COINS, worldId: world.id, levelId: level.id,
+        cannonId: 'cannon_classic_blue', ballId: 'ball_classic',
+      }, c);
+      if (inserted.affectedRows === 0) return; // yarışı başka istek kazandı
+      await repo.insertItems(userId, defaults, 'default', c);
+      await repo.insertWorld(userId, world.id, c);
+    };
+    return conn ? run(conn) : deps.db.tx(run);
+  }
+
+  /** ensure + SELECT … FOR UPDATE; satırı döndürür */
+  async function lockPlayer(userId, conn) {
+    // önce kilitli okuma: tx'te tutarsız (eski) anlık görüntü oluşmasın — eşzamanlı istekler son durumu görür
+    const locked = await repo.findForUpdate(userId, conn);
+    if (locked) return locked;
+    await ensurePlayer(userId, conn);
+    return repo.findForUpdate(userId, conn);
+  }
+
+  /** Bakiyeyi kilitli satırda değiştirir ve deftere yazar; yeni bakiyeyi döndürür */
+  async function move(userId, delta, reason, ref, conn) {
+    const row = await lockPlayer(userId, conn);
+    const next = row.coins + delta;
+    if (next < 0) throw conflict('insufficient_coins', 'INSUFFICIENT_COINS');
+    if (delta === 0) return next;
+    await repo.setCoins(userId, next, conn);
+    await repo.insertLedger(userId, delta, next, reason, ref ?? null, conn);
+    return next;
+  }
+
+  /** Oyuncu yanıtı (id daima "me") — 4 okuma sorgusu */
+  async function getPlayer(userId, row) {
+    const [p, items, worlds, seen] = await Promise.all([
+      row ?? repo.find(userId), repo.ownedItemIds(userId), repo.worlds(userId), repo.seenBlocks(userId),
+    ]);
+    return {
+      id: 'me',
+      coins: p.coins,
+      current_world_id: p.current_world_id,
+      current_level_id: p.current_level_id,
+      total_stars: p.total_stars,
+      equipped_cannon_id: p.equipped_cannon_id,
+      equipped_ball_id: p.equipped_ball_id,
+      owned_item_ids: items.map((r) => r.item_id),
+      unlocked_world_ids: worlds.map((w) => w.world_id),
+      claimed_reward_world_ids: worlds.filter((w) => w.reward_claimed_at).map((w) => w.world_id),
+      seen_block_types: seen.map((r) => r.block_type),
+      tutorial_completed: Boolean(p.tutorial_completed),
+    };
+  }
+
+  async function itemOr404(id) {
+    const item = await deps.catalog.itemById(id);
+    if (!item) throw notFound('item_not_found', 'NOT_FOUND');
+    return item;
+  }
+
+  return {
+    ensurePlayer,
+    lockPlayer,
+    /** Kilitli satırda bakiye ekler (defter: reason, ref) */
+    credit: (userId, amount, reason, ref, conn) => move(userId, amount, reason, ref, conn),
+    /** Kilitli satırda bakiye düşer; yetmezse 409 insufficient_coins */
+    debit: (userId, amount, reason, ref, conn) => move(userId, -amount, reason, ref, conn),
+    async grantItem(userId, itemId, source, conn) {
+      await repo.insertItems(userId, [itemId], source, conn);
+    },
+    async equip(userId, item, conn) {
+      await repo.setEquipped(userId, item.category, item.id, conn);
+    },
+    async unlockWorld(userId, worldId, conn) {
+      await repo.insertWorld(userId, worldId, conn);
+    },
+    getPlayer,
+
+    /** GET /player — kayıt yoksa oluşturur */
+    async ensureAndGet(user) {
+      const row = await repo.find(user.id); // kayıt varken ek ensure sorgusu yok (en çok 4 okuma)
+      if (row) return getPlayer(user.id, row);
+      await ensurePlayer(user.id);
+      return getPlayer(user.id);
+    },
+
+    /** POST /player/tutorial/complete */
+    async createPlayerTutorialComplete(user) {
+      await ensurePlayer(user.id);
+      await repo.setTutorialCompleted(user.id);
+      return null;
+    },
+
+    /** POST /player/seen-blocks — aynı tür tekrar gelirse yine 200 */
+    async createPlayerSeenBlocks(user, input) {
+      await ensurePlayer(user.id);
+      await repo.insertSeenBlock(user.id, input.block_type);
+      return null;
+    },
+
+    /** POST /store/items/:id/purchase — fiyat katalogtan; zaten sahipse sessizce 200 (kuyruk tekrarı) */
+    async createStoreItemsPurchase(user, input) {
+      const item = await itemOr404(input.id);
+      await deps.db.tx(async (conn) => {
+        await lockPlayer(user.id, conn);
+        if (await repo.hasItem(user.id, item.id, conn)) return;
+        if (item.price === null) throw conflict('not_purchasable', 'CONFLICT');
+        await move(user.id, -item.price, 'item_purchase', item.id, conn);
+        await repo.insertItems(user.id, [item.id], 'purchase', conn);
+      });
+      return null;
+    },
+
+    /** POST /store/items/:id/equip */
+    async createStoreItemsEquip(user, input) {
+      const item = await itemOr404(input.id);
+      await ensurePlayer(user.id);
+      if (!(await repo.hasItem(user.id, item.id))) throw conflict('item_not_owned', 'CONFLICT');
+      await repo.setEquipped(user.id, item.category, item.id);
+      return null;
+    },
+  };
+}
+
+module.exports = { createService };
