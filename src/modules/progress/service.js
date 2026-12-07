@@ -11,7 +11,7 @@ const { clipAttempt, calculateResult } = require('./game_rules');
 function createService(deps) {
   const repo = createProgressRepository(deps.db);
 
-  /** Katalog bölümleri + kullanıcının yıldız / rekoru; `rows` verilmezse tek sorguyla okunur */
+  /** Katalog bölümleri (blok yerleşimi yok — istemci üretir) + kullanıcının yıldız / rekoru; `rows` verilmezse tek sorguyla okunur */
   async function listLevels(user, progress) {
     const [levels, rows] = await Promise.all([deps.catalog.levels(), progress ?? repo.listProgress(user.id)]);
     const byLevel = new Map(rows.map((r) => [r.level_id, r]));
@@ -20,7 +20,7 @@ function createService(deps) {
       return {
         id: l.id, world_id: l.world_id, number: l.number, ball_count: l.ball_count, star_thresholds: l.star_thresholds,
         special_blocks: l.special_blocks, introduced_block: l.introduced_block ?? null, platform_width: l.platform_width,
-        blocks: l.blocks, stars: p?.stars ?? 0, best_percent: p?.best_percent ?? 0,
+        stars: p?.stars ?? 0, best_percent: p?.best_percent ?? 0,
       };
     });
   }

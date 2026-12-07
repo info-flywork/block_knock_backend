@@ -23,17 +23,17 @@ function clipAttempt(level, rep) {
 
 /**
  * Ödül hesabı — uygulamanın calculateResult'ıyla birebir.
- * @param {{ star_thresholds: number[] }} level
+ * @param {object} _level
  * @param {{ percent: number, balls_left: number, combo_count: number, tnt_count: number, cleared: boolean }} a kırpılmış değerler
  */
-function calculateResult(level, a) {
-  const th = level.star_thresholds ?? [];
-  const stars = th.filter((t) => a.percent >= t).length;
-  const passThreshold = th.length ? th[0] : C.DEFAULT_PASS;
-  const passed = a.percent >= passThreshold;
+function calculateResult(_level, a) {
+  // Bölüm yalnızca bütün bloklar devrilince geçilir; yüzde eşiği yok.
+  const passed = a.cleared;
+  const stars = passed ? C.CLEAR_STARS : 0;
+  const passThreshold = 100;
   const starCoins = passed ? stars * C.STAR_COINS : 0;
-  const comboCoins = a.combo_count * C.COMBO_COINS;
-  const tntCoins = a.tnt_count * C.TNT_COINS;
+  const comboCoins = Math.min(a.combo_count * C.COMBO_COINS, C.COMBO_MAX);
+  const tntCoins = Math.min(a.tnt_count * C.TNT_COINS, C.TNT_MAX);
   const clearBonus = a.cleared ? C.CLEAR_BONUS : 0;
   const ballCoins = passed ? a.balls_left * C.BALL_COINS : 0;
   return {

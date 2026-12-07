@@ -83,10 +83,10 @@ test('GET /store/coin-packs sözleşmeye uyar; fiyat etiketi dile göre', async 
 test('servis: bölüm kataloğu, arama yardımcıları, varsayılan sahip olunanlar', async () => {
   const c = t.deps.catalog;
   const levels = await c.levels();
-  assert.equal(levels.length, 40);
+  assert.equal(levels.length, 1000);
   assert.equal(levels[0].id, 'w1-l1');
   assert.equal(levels[0].index, 0);
-  assert.equal(levels[20].world_id, 'w2');
+  assert.equal(levels[200].world_id, 'w2');
   assert.equal(levels[0].counted_blocks, levels[0].blocks.length);
   assert.ok(Array.isArray(levels[0].star_thresholds));
   assert.equal((await c.levelById('w1-l9')).number, 9);

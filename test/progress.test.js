@@ -40,7 +40,7 @@ function assertShape(actual, mock, where = 'data') {
 const A = 'test:a';
 const uidOf = (uid) => t.deps.db.one('SELECT id FROM users WHERE firebase_uid = ?', [uid]).then((r) => r.id);
 const player = async (uid) => (await t.request('GET', '/player', { token: `test:${uid}` })).body.data;
-/** w1-l1'de TNT yok: tnt_count 1 gönderilse de sunucu 0'a kırpar → 30 + 4 + 0 + 20 + 6 = 60 */
+/** w1-l1'de TNT yok: tnt_count 1 gönderilse de sunucu 0'a kırpar → 2 + 0 + 5 = 7 */
 /** @param {Record<string, any>} [o] @returns {any} */
 const attempt = (o = {}) => ({ attempt_id: randomUUID(), percent: 100, balls_left: 3, combo_count: 2, tnt_count: 1, gold_count: 0, cleared: true, ...o });
 const complete = (uid, levelId, body = attempt()) => t.request('POST', `/levels/${levelId}/complete`, { token: `test:${uid}`, body });
@@ -59,10 +59,10 @@ test('GET /levels sözleşmeye uyar; ilerleme yoksa 0 / 0, sıra dünya / bölü
   const r = await t.request('GET', '/levels', { token: A });
   assert.equal(r.status, 200);
   assertShape(r.body.data, fixture('levels.json'));
-  assert.equal(r.body.data.length, 40);
+  assert.equal(r.body.data.length, 1000);
   assert.equal(r.body.data[0].id, 'w1-l1');
   assert.ok(r.body.data.every((l) => l.stars === 0 && l.best_percent === 0));
-  assert.ok(!('index' in r.body.data[0]) && !('gold_blocks' in r.body.data[0]));
+  assert.ok(!('index' in r.body.data[0]) && !('gold_blocks' in r.body.data[0]) && !('blocks' in r.body.data[0]));
 });
 
 test('GET /splash kimlik ister', async () => {
@@ -92,7 +92,7 @@ test('complete: sözleşme (data null), ödül hesabı ve ilerleme', async () =>
   assertShape(r.body.data, fixture('ok.json'));
   assert.equal(r.body.data, null);
   const p = await player('c1');
-  assert.equal(p.coins, 60); // TNT'siz bölüm: 30 + 4 + 20 + 6 (TNT kırpılır)
+  assert.equal(p.coins, 7); // TNT'siz bölüm: kombo 2 + temizlik 5 (TNT kırpılır)
   assert.equal(p.total_stars, 3);
   assert.equal(p.current_level_id, 'w1-l2');
   const lv = (await t.request('GET', '/levels', { token: 'test:c1' })).body.data[0];
@@ -122,24 +122,26 @@ test('complete: aynı attempt_id iki kez → coin bir kez, tek satır', async ()
   const body = attempt();
   assert.equal((await complete('idem', 'w1-l1', body)).status, 200);
   assert.equal((await complete('idem', 'w1-l1', body)).status, 200);
-  assert.equal((await player('idem')).coins, 60);
+  assert.equal((await player('idem')).coins, 7);
   const n = await t.deps.db.one('SELECT COUNT(*) AS n FROM level_attempts WHERE user_id = ?', [await uidOf('idem')]);
   assert.equal(Number(n.n), 1);
   const plays = await t.deps.db.one('SELECT plays FROM level_progress WHERE user_id = ? AND level_id = ?', [await uidOf('idem'), 'w1-l1']);
   assert.equal(plays.plays, 1);
 });
 
-test('complete: rekor yalnızca yükselir; yıldız farkı kadar total_stars artar', async () => {
+test('complete: rekor yalnızca yükselir; temizlenince 3 yıldız, tekrar eklenmez', async () => {
   await complete('rec', 'w1-l1', attempt({ percent: 60, cleared: false }));
-  assert.equal((await player('rec')).total_stars, 1);
+  assert.equal((await player('rec')).total_stars, 0);
   await complete('rec', 'w1-l1', attempt({ percent: 30, cleared: false }));
   let lv = (await t.request('GET', '/levels', { token: 'test:rec' })).body.data[0];
-  assert.equal(lv.stars, 1);
+  assert.equal(lv.stars, 0);
   assert.equal(lv.best_percent, 60);
-  await complete('rec', 'w1-l1', attempt({ percent: 90, cleared: false }));
+  await complete('rec', 'w1-l1', attempt());
   lv = (await t.request('GET', '/levels', { token: 'test:rec' })).body.data[0];
-  assert.equal(lv.stars, 2);
-  assert.equal((await player('rec')).total_stars, 2);
+  assert.equal(lv.stars, 3);
+  assert.equal((await player('rec')).total_stars, 3);
+  await complete('rec', 'w1-l1', attempt());
+  assert.equal((await player('rec')).total_stars, 3);
 });
 
 test('complete: geçilmeyen deneme sonraki bölümü açmaz', async () => {
@@ -172,22 +174,22 @@ test('complete: doğrulama (422) ve izinsiz alan', async () => {
 });
 
 test('complete: dünyanın son bölümü + yeterli yıldız → sonraki dünya açılır', async () => {
-  await setPlayer('wu', { level: 'w1-l20', world: 'w1', stars: 39 });
-  assert.equal((await complete('wu', 'w1-l20')).status, 200);
+  await setPlayer('wu', { level: 'w1-l200', world: 'w1', stars: 399 });
+  assert.equal((await complete('wu', 'w1-l200')).status, 200);
   const p = await player('wu');
-  assert.equal(p.total_stars, 42);
+  assert.equal(p.total_stars, 402);
   assert.ok(p.unlocked_world_ids.includes('w2'));
   assert.equal(p.current_level_id, 'w2-l1');
   assert.equal(p.current_world_id, 'w2');
 });
 
 test('complete: yıldız yetersizse sonraki dünya açılmaz, bölüm ilerlemez', async () => {
-  await setPlayer('wn', { level: 'w1-l20', world: 'w1', stars: 0 });
-  assert.equal((await complete('wn', 'w1-l20', attempt({ percent: 55, cleared: false }))).status, 200);
+  await setPlayer('wn', { level: 'w1-l200', world: 'w1', stars: 0 });
+  assert.equal((await complete('wn', 'w1-l200', attempt({ percent: 55, cleared: false }))).status, 200);
   const p = await player('wn');
   assert.ok(!p.unlocked_world_ids.includes('w2'));
-  assert.equal(p.current_level_id, 'w1-l20');
-  assert.equal(p.total_stars, 1);
+  assert.equal(p.current_level_id, 'w1-l200');
+  assert.equal(p.total_stars, 0);
 });
 
 test('POST /worlds/:id/reward/claim kimlik ister', async () => {
@@ -205,7 +207,7 @@ test('claim: tamamlanmamış dünya → 409 world_not_completed', async () => {
 
 test('claim: sözleşme, ödül bir kez verilir, equip kuşandırır, tekrar idempotent', async () => {
   await player('g2');
-  await t.deps.db.run('INSERT INTO level_progress (user_id, level_id, stars, best_percent, plays) VALUES (?, ?, 1, 60, 1)', [await uidOf('g2'), 'w1-l20']);
+  await t.deps.db.run('INSERT INTO level_progress (user_id, level_id, stars, best_percent, plays) VALUES (?, ?, 1, 60, 1)', [await uidOf('g2'), 'w1-l200']);
   const r = await claim('g2', 'w1');
   assert.equal(r.status, 200);
   assertShape(r.body.data, fixture('ok.json'));
@@ -245,7 +247,7 @@ test('sahiplik: A\'nın ilerlemesi / hediyesi B\'ye geçmez', async () => {
   const body = attempt();
   await complete('own-a', 'w1-l2', body);
   assert.equal((await complete('own-b', 'w1-l1', body)).status, 200);
-  assert.equal((await player('own-b')).coins, 60);
+  assert.equal((await player('own-b')).coins, 7);
   assert.equal((await claim('own-b', 'w1')).status, 409);
 });
 
@@ -264,11 +266,11 @@ test('performans: GET /levels ve /splash (2000+ satır, başka kullanıcılar)',
     balls_left: 1, combo_count: 0, tnt_count: 0, gold_count: 0, cleared: 0, clipped: 0, stars: 1, passed: 1, coins_awarded: 10,
     created_at: new Date(Date.now() - i * 1000),
   }));
-  // Not: sözleşme gereği 40 bölümün tamamı tek cevapta (~120 KB, sıkıştırılmış ~15 KB) → bayt sınırı bu iki uçta 150 KB
+  // Not: sözleşme gereği 1000 bölüm tek cevapta, blok yerleşimi olmadan (istemci üretir) → bayt sınırı bu iki uçta 300 KB
   for (const url of ['/levels', '/splash']) {
     const p = await t.perf('GET', url, { token: 'test:perf' });
     assert.ok(p.p95 <= 120, `${url} p95 ${p.p95}`);
     assert.ok(p.maxQueries <= 5, `${url} ${p.maxQueries} sorgu`);
-    assert.ok(p.bytes <= 150_000, `${url} ${p.bytes} bayt`);
+    assert.ok(p.bytes <= 300_000, `${url} ${p.bytes} bayt`);
   }
 });

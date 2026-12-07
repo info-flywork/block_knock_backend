@@ -1,1 +1,46 @@
-{"status": "success", "message": null, "data": [{"id": "w1", "number": 1, "code": "park", "level_count": 20, "required_stars": 0, "reward_item_id": "cannon_tomato"}, {"id": "w2", "number": 2, "code": "beach", "level_count": 20, "required_stars": 40, "reward_item_id": null}]}
+{
+  "status": "success",
+  "message": null,
+  "data": [
+    {
+      "id": "w1",
+      "number": 1,
+      "code": "park",
+      "level_count": 200,
+      "required_stars": 0,
+      "reward_item_id": "cannon_tomato"
+    },
+    {
+      "id": "w2",
+      "number": 2,
+      "code": "beach",
+      "level_count": 200,
+      "required_stars": 400,
+      "reward_item_id": null
+    },
+    {
+      "id": "w3",
+      "number": 3,
+      "code": "snow",
+      "level_count": 200,
+      "required_stars": 800,
+      "reward_item_id": null
+    },
+    {
+      "id": "w4",
+      "number": 4,
+      "code": "candy",
+      "level_count": 200,
+      "required_stars": 1200,
+      "reward_item_id": null
+    },
+    {
+      "id": "w5",
+      "number": 5,
+      "code": "volcano",
+      "level_count": 200,
+      "required_stars": 1600,
+      "reward_item_id": null
+    }
+  ]
+}

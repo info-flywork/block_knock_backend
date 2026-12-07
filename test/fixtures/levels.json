@@ -1,1 +1,750 @@
-{"status": "success", "message": null, "data": [{"id": "w1-l1", "world_id": "w1", "number": 1, "ball_count": 10, "star_thresholds": [50, 80, 100], "special_blocks": [], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 76, "width": 54, "height": 42, "rotation": 0}], "stars": 3, "best_percent": 100}, {"id": "w1-l2", "world_id": "w1", "number": 2, "ball_count": 11, "star_thresholds": [50, 80, 100], "special_blocks": [], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 76, "width": 54, "height": 42, "rotation": 0}], "stars": 3, "best_percent": 100}, {"id": "w1-l3", "world_id": "w1", "number": 3, "ball_count": 11, "star_thresholds": [50, 80, 100], "special_blocks": [], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 76, "width": 54, "height": 42, "rotation": 0}], "stars": 2, "best_percent": 80}, {"id": "w1-l4", "world_id": "w1", "number": 4, "ball_count": 12, "star_thresholds": [50, 80, 100], "special_blocks": [], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 112, "width": 54, "height": 42, "rotation": 0}], "stars": 3, "best_percent": 100}, {"id": "w1-l5", "world_id": "w1", "number": 5, "ball_count": 12, "star_thresholds": [50, 80, 100], "special_blocks": ["gold"], "introduced_block": "gold", "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "blue", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 112, "width": 54, "height": 42, "rotation": 0}], "stars": 1, "best_percent": 50}, {"id": "w1-l6", "world_id": "w1", "number": 6, "ball_count": 13, "star_thresholds": [50, 80, 100], "special_blocks": ["gold"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "blue", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "orange", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 112, "width": 54, "height": 42, "rotation": 0}], "stars": 2, "best_percent": 80}, {"id": "w1-l7", "world_id": "w1", "number": 7, "ball_count": 13, "star_thresholds": [50, 80, 100], "special_blocks": ["gold"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "orange", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "pink", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "gray", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 112, "width": 54, "height": 42, "rotation": 0}], "stars": 3, "best_percent": 100}, {"id": "w1-l8", "world_id": "w1", "number": 8, "ball_count": 14, "star_thresholds": [50, 80, 100], "special_blocks": ["gold"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "pink", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "yellow", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "blue", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 148, "width": 54, "height": 42, "rotation": 0}], "stars": 2, "best_percent": 80}, {"id": "w1-l9", "world_id": "w1", "number": 9, "ball_count": 14, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt"], "introduced_block": "tnt", "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "yellow", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "red", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "pink", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "tnt", "shape": "cube", "color": "red", "x": -72.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "pink", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 148, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l10", "world_id": "w1", "number": 10, "ball_count": 15, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "red", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "gray", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "yellow", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "tnt", "shape": "cube", "color": "gray", "x": -72.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "yellow", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "blue", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 148, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l11", "world_id": "w1", "number": 11, "ball_count": 15, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "gray", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "blue", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "red", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "tnt", "shape": "cube", "color": "blue", "x": -72.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "red", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 148, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l12", "world_id": "w1", "number": 12, "ball_count": 16, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "blue", "x": -108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "orange", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "gray", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "blue", "x": 108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "tnt", "shape": "cube", "color": "orange", "x": -90.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "blue", "x": 90.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "pink", "x": -72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "blue", "x": 72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 184, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l13", "world_id": "w1", "number": 13, "ball_count": 16, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": "steel", "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "orange", "x": -108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "pink", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "steel", "shape": "cube", "color": "blue", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "orange", "x": 108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "tnt", "shape": "cube", "color": "pink", "x": -90.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "orange", "x": 90.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "yellow", "x": -72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "orange", "x": 72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 184, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l14", "world_id": "w1", "number": 14, "ball_count": 17, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "pink", "x": -108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "yellow", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "steel", "shape": "cube", "color": "orange", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "pink", "x": 108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "tnt", "shape": "cube", "color": "yellow", "x": -90.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "pink", "x": 90.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "red", "x": -72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "pink", "x": 72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 184, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l15", "world_id": "w1", "number": 15, "ball_count": 17, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "yellow", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "red", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "yellow", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "red", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "red", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "gray", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "yellow", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "red", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "gray", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "blue", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "red", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "blue", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "red", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 184, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l16", "world_id": "w1", "number": 16, "ball_count": 18, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "red", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "gray", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "blue", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "red", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "gray", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "gray", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "blue", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "red", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "gray", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "blue", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "gray", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "orange", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "gray", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 220, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l17", "world_id": "w1", "number": 17, "ball_count": 18, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "gray", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "blue", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "gray", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "blue", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "blue", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "orange", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "gray", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "blue", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "orange", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "blue", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "pink", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "blue", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 220, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l18", "world_id": "w1", "number": 18, "ball_count": 19, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "blue", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "orange", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "blue", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "orange", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "orange", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "pink", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "blue", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "orange", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "pink", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "orange", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "yellow", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "orange", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 220, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l19", "world_id": "w1", "number": 19, "ball_count": 19, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "orange", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "pink", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "orange", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "pink", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "pink", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "yellow", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "orange", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "pink", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "yellow", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "pink", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "red", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "pink", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 220, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w1-l20", "world_id": "w1", "number": 20, "ball_count": 20, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "pink", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "yellow", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "pink", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "yellow", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "yellow", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "red", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "pink", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "yellow", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "red", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "yellow", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "gray", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "yellow", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "blue", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b35", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b36", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 256, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l1", "world_id": "w2", "number": 1, "ball_count": 12, "star_thresholds": [50, 80, 100], "special_blocks": [], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 112, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l2", "world_id": "w2", "number": 2, "ball_count": 13, "star_thresholds": [50, 80, 100], "special_blocks": [], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 112, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l3", "world_id": "w2", "number": 3, "ball_count": 13, "star_thresholds": [50, 80, 100], "special_blocks": [], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 112, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l4", "world_id": "w2", "number": 4, "ball_count": 14, "star_thresholds": [50, 80, 100], "special_blocks": [], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 148, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l5", "world_id": "w2", "number": 5, "ball_count": 14, "star_thresholds": [50, 80, 100], "special_blocks": ["gold"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "blue", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 148, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l6", "world_id": "w2", "number": 6, "ball_count": 15, "star_thresholds": [50, 80, 100], "special_blocks": ["gold"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "blue", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "orange", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 148, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l7", "world_id": "w2", "number": 7, "ball_count": 15, "star_thresholds": [50, 80, 100], "special_blocks": ["gold"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "orange", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "pink", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "gray", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 148, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l8", "world_id": "w2", "number": 8, "ball_count": 16, "star_thresholds": [50, 80, 100], "special_blocks": ["gold"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "pink", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "yellow", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "blue", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 184, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l9", "world_id": "w2", "number": 9, "ball_count": 16, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "yellow", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "red", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "pink", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "tnt", "shape": "cube", "color": "red", "x": -72.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "pink", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 184, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l10", "world_id": "w2", "number": 10, "ball_count": 17, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "red", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "gray", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "yellow", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "tnt", "shape": "cube", "color": "gray", "x": -72.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "yellow", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "blue", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 184, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l11", "world_id": "w2", "number": 11, "ball_count": 17, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "gray", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "blue", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "red", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "tnt", "shape": "cube", "color": "blue", "x": -72.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "red", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 184, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l12", "world_id": "w2", "number": 12, "ball_count": 18, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "blue", "x": -108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "orange", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "gray", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "blue", "x": 108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "tnt", "shape": "cube", "color": "orange", "x": -90.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "blue", "x": 90.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "pink", "x": -72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "blue", "x": 72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 220, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l13", "world_id": "w2", "number": 13, "ball_count": 18, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "orange", "x": -108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "pink", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "steel", "shape": "cube", "color": "blue", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "orange", "x": 108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "tnt", "shape": "cube", "color": "pink", "x": -90.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "orange", "x": 90.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "yellow", "x": -72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "orange", "x": 72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 220, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l14", "world_id": "w2", "number": 14, "ball_count": 19, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "pink", "x": -108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "yellow", "x": -72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "steel", "shape": "cube", "color": "orange", "x": 72.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "normal", "shape": "cube", "color": "pink", "x": 108.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "tnt", "shape": "cube", "color": "yellow", "x": -90.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b9", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "pink", "x": 90.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "red", "x": -72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "pink", "x": 72.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 220, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l15", "world_id": "w2", "number": 15, "ball_count": 19, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "yellow", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "red", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "yellow", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "red", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "red", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "gray", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "yellow", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "red", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "gray", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "blue", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "red", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "blue", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "red", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 220, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l16", "world_id": "w2", "number": 16, "ball_count": 20, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "red", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "gray", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "blue", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "red", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "gray", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "gray", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "blue", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "red", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "gray", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "blue", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "gray", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "orange", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "gray", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b35", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b36", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 256, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l17", "world_id": "w2", "number": 17, "ball_count": 20, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "gray", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "blue", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "orange", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "red", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "gray", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "blue", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "blue", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "orange", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "pink", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "yellow", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "red", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "gray", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "blue", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "orange", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "blue", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "pink", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "blue", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b35", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b36", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 256, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l18", "world_id": "w2", "number": 18, "ball_count": 21, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "blue", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "orange", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "pink", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "gray", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "blue", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "orange", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "orange", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "pink", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "yellow", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "red", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "gray", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "blue", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "orange", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "pink", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "orange", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "yellow", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "orange", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b35", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b36", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 256, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l19", "world_id": "w2", "number": 19, "ball_count": 21, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "orange", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "pink", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "yellow", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "red", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "gray", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "blue", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "orange", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "pink", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "pink", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "yellow", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "red", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "gray", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "blue", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "orange", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "pink", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "yellow", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "pink", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "red", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "pink", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b35", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b36", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 256, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}, {"id": "w2-l20", "world_id": "w2", "number": 20, "ball_count": 22, "star_thresholds": [50, 80, 100], "special_blocks": ["gold", "tnt", "steel"], "introduced_block": null, "platform_width": 326, "blocks": [{"id": "b1", "type": "normal", "shape": "cube", "color": "pink", "x": -126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b2", "type": "gold", "shape": "cube", "color": "yellow", "x": -90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b3", "type": "normal", "shape": "cube", "color": "red", "x": -54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b4", "type": "normal", "shape": "cube", "color": "gray", "x": -18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b5", "type": "normal", "shape": "cube", "color": "blue", "x": 18.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b6", "type": "normal", "shape": "cube", "color": "orange", "x": 54.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b7", "type": "steel", "shape": "cube", "color": "pink", "x": 90.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b8", "type": "normal", "shape": "cube", "color": "yellow", "x": 126.0, "y": 0, "width": 36, "height": 36, "rotation": 0}, {"id": "b9", "type": "tnt", "shape": "cube", "color": "yellow", "x": -108.0, "y": 36, "width": 36, "height": 54, "rotation": 0}, {"id": "b10", "type": "normal", "shape": "cube", "color": "red", "x": -72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b11", "type": "normal", "shape": "cube", "color": "gray", "x": -36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b12", "type": "normal", "shape": "cube", "color": "blue", "x": 0.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b13", "type": "normal", "shape": "cube", "color": "orange", "x": 36.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b14", "type": "normal", "shape": "cube", "color": "pink", "x": 72.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b15", "type": "normal", "shape": "cube", "color": "yellow", "x": 108.0, "y": 36, "width": 36, "height": 36, "rotation": 0}, {"id": "b16", "type": "normal", "shape": "cube", "color": "red", "x": -90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b17", "type": "normal", "shape": "cube", "color": "gray", "x": -54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b18", "type": "normal", "shape": "cube", "color": "blue", "x": -18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b19", "type": "normal", "shape": "cube", "color": "orange", "x": 18.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b20", "type": "normal", "shape": "cube", "color": "pink", "x": 54.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b21", "type": "normal", "shape": "cube", "color": "yellow", "x": 90.0, "y": 72, "width": 36, "height": 36, "rotation": 0}, {"id": "b22", "type": "normal", "shape": "cube", "color": "gray", "x": -72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b23", "type": "normal", "shape": "cube", "color": "blue", "x": -36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b24", "type": "normal", "shape": "cube", "color": "orange", "x": 0.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b25", "type": "normal", "shape": "cube", "color": "pink", "x": 36.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b26", "type": "normal", "shape": "cube", "color": "yellow", "x": 72.0, "y": 108, "width": 36, "height": 36, "rotation": 0}, {"id": "b27", "type": "normal", "shape": "cube", "color": "blue", "x": -54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b28", "type": "normal", "shape": "cube", "color": "orange", "x": -18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b29", "type": "normal", "shape": "cube", "color": "pink", "x": 18.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b30", "type": "normal", "shape": "cube", "color": "yellow", "x": 54.0, "y": 144, "width": 36, "height": 36, "rotation": 0}, {"id": "b31", "type": "normal", "shape": "cube", "color": "orange", "x": -36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b32", "type": "normal", "shape": "cube", "color": "pink", "x": 0.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b33", "type": "normal", "shape": "cube", "color": "yellow", "x": 36.0, "y": 180, "width": 36, "height": 36, "rotation": 0}, {"id": "b34", "type": "normal", "shape": "cube", "color": "pink", "x": -18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b35", "type": "normal", "shape": "cube", "color": "yellow", "x": 18.0, "y": 216, "width": 36, "height": 36, "rotation": 0}, {"id": "b36", "type": "normal", "shape": "cube", "color": "yellow", "x": -18.0, "y": 252, "width": 36, "height": 36, "rotation": 0}, {"id": "b37", "type": "normal", "shape": "cube", "color": "red", "x": 18.0, "y": 252, "width": 36, "height": 36, "rotation": 0}, {"id": "b38", "type": "normal", "shape": "triangle", "color": "red", "x": 0, "y": 292, "width": 54, "height": 42, "rotation": 0}], "stars": 0, "best_percent": 0}]}
+{
+  "status": "success",
+  "message": null,
+  "data": [
+    {
+      "id": "w1-l1",
+      "world_id": "w1",
+      "number": 1,
+      "ball_count": 10,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 3,
+      "best_percent": 100
+    },
+    {
+      "id": "w1-l2",
+      "world_id": "w1",
+      "number": 2,
+      "ball_count": 11,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 3,
+      "best_percent": 100
+    },
+    {
+      "id": "w1-l3",
+      "world_id": "w1",
+      "number": 3,
+      "ball_count": 11,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 2,
+      "best_percent": 80
+    },
+    {
+      "id": "w1-l4",
+      "world_id": "w1",
+      "number": 4,
+      "ball_count": 12,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 3,
+      "best_percent": 100
+    },
+    {
+      "id": "w1-l5",
+      "world_id": "w1",
+      "number": 5,
+      "ball_count": 12,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold"
+      ],
+      "introduced_block": "gold",
+      "platform_width": 326,
+      "stars": 1,
+      "best_percent": 50
+    },
+    {
+      "id": "w1-l6",
+      "world_id": "w1",
+      "number": 6,
+      "ball_count": 13,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 2,
+      "best_percent": 80
+    },
+    {
+      "id": "w1-l7",
+      "world_id": "w1",
+      "number": 7,
+      "ball_count": 13,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 3,
+      "best_percent": 100
+    },
+    {
+      "id": "w1-l8",
+      "world_id": "w1",
+      "number": 8,
+      "ball_count": 14,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 2,
+      "best_percent": 80
+    },
+    {
+      "id": "w1-l9",
+      "world_id": "w1",
+      "number": 9,
+      "ball_count": 14,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt"
+      ],
+      "introduced_block": "tnt",
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l10",
+      "world_id": "w1",
+      "number": 10,
+      "ball_count": 15,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l11",
+      "world_id": "w1",
+      "number": 11,
+      "ball_count": 15,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l12",
+      "world_id": "w1",
+      "number": 12,
+      "ball_count": 16,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l13",
+      "world_id": "w1",
+      "number": 13,
+      "ball_count": 16,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": "steel",
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l14",
+      "world_id": "w1",
+      "number": 14,
+      "ball_count": 17,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l15",
+      "world_id": "w1",
+      "number": 15,
+      "ball_count": 17,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l16",
+      "world_id": "w1",
+      "number": 16,
+      "ball_count": 18,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l17",
+      "world_id": "w1",
+      "number": 17,
+      "ball_count": 18,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l18",
+      "world_id": "w1",
+      "number": 18,
+      "ball_count": 19,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l19",
+      "world_id": "w1",
+      "number": 19,
+      "ball_count": 19,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w1-l20",
+      "world_id": "w1",
+      "number": 20,
+      "ball_count": 20,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l1",
+      "world_id": "w2",
+      "number": 1,
+      "ball_count": 12,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l2",
+      "world_id": "w2",
+      "number": 2,
+      "ball_count": 13,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l3",
+      "world_id": "w2",
+      "number": 3,
+      "ball_count": 13,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l4",
+      "world_id": "w2",
+      "number": 4,
+      "ball_count": 14,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l5",
+      "world_id": "w2",
+      "number": 5,
+      "ball_count": 14,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l6",
+      "world_id": "w2",
+      "number": 6,
+      "ball_count": 15,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l7",
+      "world_id": "w2",
+      "number": 7,
+      "ball_count": 15,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l8",
+      "world_id": "w2",
+      "number": 8,
+      "ball_count": 16,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l9",
+      "world_id": "w2",
+      "number": 9,
+      "ball_count": 16,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l10",
+      "world_id": "w2",
+      "number": 10,
+      "ball_count": 17,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l11",
+      "world_id": "w2",
+      "number": 11,
+      "ball_count": 17,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l12",
+      "world_id": "w2",
+      "number": 12,
+      "ball_count": 18,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l13",
+      "world_id": "w2",
+      "number": 13,
+      "ball_count": 18,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l14",
+      "world_id": "w2",
+      "number": 14,
+      "ball_count": 19,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l15",
+      "world_id": "w2",
+      "number": 15,
+      "ball_count": 19,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l16",
+      "world_id": "w2",
+      "number": 16,
+      "ball_count": 20,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l17",
+      "world_id": "w2",
+      "number": 17,
+      "ball_count": 20,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l18",
+      "world_id": "w2",
+      "number": 18,
+      "ball_count": 21,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l19",
+      "world_id": "w2",
+      "number": 19,
+      "ball_count": 21,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    },
+    {
+      "id": "w2-l20",
+      "world_id": "w2",
+      "number": 20,
+      "ball_count": 22,
+      "star_thresholds": [
+        50,
+        80,
+        100
+      ],
+      "special_blocks": [
+        "gold",
+        "tnt",
+        "steel"
+      ],
+      "introduced_block": null,
+      "platform_width": 326,
+      "stars": 0,
+      "best_percent": 0
+    }
+  ]
+}

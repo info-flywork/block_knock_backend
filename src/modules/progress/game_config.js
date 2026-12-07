@@ -2,12 +2,14 @@
 
 // Uygulamanın lib/domain/level/level_logic.dart sabitleriyle AYNI olmalı.
 module.exports = {
-  STAR_COINS: 10, // yıldız başına
-  COMBO_COINS: 2,
-  TNT_COINS: 3,
-  CLEAR_BONUS: 20, // bölüm tamamen temizlenince
-  BALL_COINS: 2, // kalan top başına (yalnızca geçildiyse)
+  STAR_COINS: 0, // yıldız coin'i yok (yıldız arayüzde gösterilmez)
+  COMBO_COINS: 1,
+  COMBO_MAX: 3, // kombo coin üst sınırı
+  TNT_COINS: 1,
+  TNT_MAX: 2, // TNT coin üst sınırı
+  CLEAR_BONUS: 5, // bölüm tamamen temizlenince
+  BALL_COINS: 0, // kalan top başına (yalnızca geçildiyse)
   GOLD_BONUS_BALLS: 2, // altın blok +2 top
-  DEFAULT_PASS: 50, // eşik tanımsızsa geçme yüzdesi
+    CLEAR_STARS: 3, // temizlenen bölüm 3 yıldız sayılır (dünya kilidi için)
   CLEAR_MIN_PERCENT: 99, // pati yardımı yüzdeyi 99'da tutabilir
 };

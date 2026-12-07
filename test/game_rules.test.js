@@ -7,23 +7,24 @@ const { clipAttempt, calculateResult } = require('../src/modules/progress/game_r
 const level = { ball_count: 10, gold_blocks: 1, tnt_blocks: 2, star_thresholds: [50, 80, 100] };
 const rep = (o = {}) => ({ percent: 100, balls_left: 3, combo_count: 2, tnt_count: 1, gold_count: 0, cleared: true, ...o });
 
-test('calculateResult: 3 yıldız %100, 2 kombo, 1 TNT, temiz, 3 top → 63', () => {
+test('calculateResult: temizlendi → 3 yıldız; 2 kombo, 1 TNT, 3 top → 8', () => {
   const r = calculateResult(level, clipAttempt(level, rep()));
   assert.equal(r.stars, 3);
-  assert.equal(r.total, 30 + 4 + 3 + 20 + 6);
+  assert.equal(r.total, 2 + 1 + 5); // kombo 2, TNT 1, temizlik 5; kalan top ödülü yok
   assert.equal(r.passed, true);
 });
 
 test('calculateResult: geçilmediyse yıldız / top ödülü yok, kombo ve TNT var', () => {
   const r = calculateResult(level, clipAttempt(level, rep({ percent: 40, cleared: false })));
   assert.equal(r.passed, false);
-  assert.equal(r.total, 4 + 3);
+  assert.equal(r.total, 2 + 1);
 });
 
-test('calculateResult: eşik yoksa geçme yüzdesi 50', () => {
-  const r = calculateResult({ star_thresholds: [] }, { percent: 50, balls_left: 1, combo_count: 0, tnt_count: 0, cleared: false });
-  assert.equal(r.passed, true);
-  assert.equal(r.total, 2);
+test('calculateResult: yüzde yüksek olsa da temizlenmediyse geçilmez', () => {
+  const r = calculateResult(level, clipAttempt(level, rep({ percent: 95, cleared: false })));
+  assert.equal(r.passed, false);
+  assert.equal(r.stars, 0);
+  assert.equal(r.total, 2 + 1);
 });
 
 test('clipAttempt: makul değerler değişmez', () => {
@@ -55,4 +56,10 @@ test('clipAttempt: cleared yalnızca percent ≥ 99 ise kalır; percent değişm
 
 test('clipAttempt: percent 0..100 aralığına çekilir', () => {
   assert.equal(clipAttempt(level, rep({ percent: 150 })).percent, 100);
+});
+
+test('calculateResult: kombo en fazla 3, TNT en fazla 2 coin → toplam en fazla 10', () => {
+  const big = { ...level, tnt_blocks: 9 };
+  const r = calculateResult(big, clipAttempt(big, rep({ combo_count: 9, tnt_count: 9, balls_left: 2 })));
+  assert.equal(r.total, 3 + 2 + 5);
 });

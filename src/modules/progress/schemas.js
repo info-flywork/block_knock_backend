@@ -17,17 +17,6 @@ const ListLevelsResponse = z.array(z.object({
   special_blocks: z.array(z.string()),
   introduced_block: z.string().nullable(),
   platform_width: z.number().int(),
-  blocks: z.array(z.object({
-    id: z.string(),
-    type: z.string(),
-    shape: z.string(),
-    color: z.string(),
-    x: z.number(),
-    y: z.number().int(),
-    width: z.number().int(),
-    height: z.number().int(),
-    rotation: z.number().int(),
-  })),
   stars: z.number().int(),
   best_percent: z.number().int(),
 }));
