@@ -77,6 +77,12 @@ function createPlayerRepository(db) {
       return db.run(`UPDATE players SET ${col} = ? WHERE user_id = ?`, [itemId, userId], conn);
     },
 
+    /** Aynı harcama (reason + ref) daha önce yazıldı mı — kuyruk tekrarı */
+    async hasLedger(userId, reason, ref, conn) {
+      const rows = await db.query('SELECT 1 FROM coin_ledger WHERE user_id = ? AND reason = ? AND ref = ? LIMIT 1',
+        [userId, reason, ref], conn);
+      return rows.length > 0;
+    },
     insertLedger(userId, delta, balanceAfter, reason, ref, conn) {
       return db.run('INSERT INTO coin_ledger (user_id, delta, balance_after, reason, ref) VALUES (?, ?, ?, ?, ?)',
         [userId, delta, balanceAfter, reason, ref], conn);

@@ -48,4 +48,8 @@ const CreateStoreItemsEquipBody = z.object({}).strict();
 // POST /store/items/:id/equip — mock: assets/mock/ok.json
 const CreateStoreItemsEquipResponse = null;
 
-module.exports = { GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };
+const SpendBody = z.object({ spend_id: z.string().min(8).max(64) }).strict();
+const SpendResponse = z.object({ coins: z.number().int().min(0) });
+const CreateLevelContinueParams = z.object({ id: z.string().min(1).max(64) });
+
+module.exports = { SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };

@@ -205,28 +205,25 @@ test('claim: tamamlanmamış dünya → 409 world_not_completed', async () => {
   assert.equal(r.body.message, 'world_not_completed');
 });
 
-test('claim: sözleşme, ödül bir kez verilir, equip kuşandırır, tekrar idempotent', async () => {
+test('claim: sözleşme, 500 altın bir kez verilir, tekrar idempotent', async () => {
   await player('g2');
   await t.deps.db.run('INSERT INTO level_progress (user_id, level_id, stars, best_percent, plays) VALUES (?, ?, 1, 60, 1)', [await uidOf('g2'), 'w1-l200']);
   const r = await claim('g2', 'w1');
   assert.equal(r.status, 200);
   assertShape(r.body.data, fixture('ok.json'));
   let p = await player('g2');
-  assert.ok(p.owned_item_ids.includes('cannon_tomato'));
   assert.ok(p.claimed_reward_world_ids.includes('w1'));
-  assert.equal(p.equipped_cannon_id, 'cannon_classic_blue');
-  assert.equal(p.coins, 0);
+  assert.equal(p.coins, 500);
   const again = await claim('g2', 'w1', true);
   assert.equal(again.status, 200);
   p = await player('g2');
-  assert.equal(p.equipped_cannon_id, 'cannon_tomato');
-  assert.equal(p.owned_item_ids.filter((i) => i === 'cannon_tomato').length, 1);
+  assert.equal(p.coins, 500);
 });
 
-test('claim: ödülsüz dünya → 409 no_reward; bilinmeyen dünya → 404 world_not_found', async () => {
+test('claim: bitmemiş dünya 2 → 409; bilinmeyen dünya → 404 world_not_found', async () => {
   const a = await claim('g3', 'w2');
   assert.equal(a.status, 409);
-  assert.equal(a.body.message, 'no_reward');
+  assert.equal(a.body.message, 'world_not_completed');
   const b = await claim('g3', 'nope');
   assert.equal(b.status, 404);
   assert.equal(b.body.message, 'world_not_found');

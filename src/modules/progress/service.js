@@ -8,6 +8,9 @@ const { clipAttempt, calculateResult } = require('./game_rules');
  * Bölüm ilerlemesi (kullanıcı başına yıldız / en iyi yüzde), deneme sonuçlarının hile korumalı işlenmesi (kırpma + ham değer saklama + sunucuda ödül hesabı), dünya açma ve dünya hediyesi. register.js `deps.progress` olarak kaydeder.
  * @param {import('../../container').Container} deps
  */
+/** Dünyanın 200. bölümü geçilince verilen hediye */
+const WORLD_REWARD_COINS = 500;
+
 function createService(deps) {
   const repo = createProgressRepository(deps.db);
 
@@ -112,12 +115,10 @@ function createService(deps) {
       return null;
     },
 
-    /** POST /worlds/:id/reward/claim — dünya bitince bir kez; tekrarda yalnızca kuşanma */
+    /** POST /worlds/:id/reward/claim — dünya bitince bir kez 500 altın; tekrarda no-op */
     async createWorldsRewardClaim(user, input) {
       const world = await deps.catalog.worldById(input.id);
       if (!world) throw notFound('world_not_found', 'NOT_FOUND');
-      if (!world.reward_item_id) throw conflict('no_reward', 'CONFLICT');
-      const item = await deps.catalog.itemById(world.reward_item_id);
       const worldLevels = (await deps.catalog.levels()).filter((l) => l.world_id === world.id);
       const last = worldLevels.reduce((m, l) => (!m || l.number > m.number ? l : m), null);
       await deps.db.tx(async (conn) => {
@@ -126,10 +127,9 @@ function createService(deps) {
         if (!prog || prog.stars < 1) throw conflict('world_not_completed', 'CONFLICT');
         const row = await repo.findPlayerWorldForUpdate(user.id, world.id, conn);
         if (!row?.reward_claimed_at) {
-          await deps.player.grantItem(user.id, world.reward_item_id, 'world_reward', conn);
+          await deps.player.credit(user.id, WORLD_REWARD_COINS, 'world_reward', world.id, conn);
           await repo.markRewardClaimed(user.id, world.id, conn);
         }
-        if (input.equip && item) await deps.player.equip(user.id, item, conn);
       });
       return null;
     },

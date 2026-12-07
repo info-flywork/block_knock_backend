@@ -9,7 +9,18 @@ const { conflict, notFound } = require('../../core/errors');
  */
 function createService(deps) {
   const repo = createPlayerRepository(deps.db);
-  const STARTING_COINS = 0; // uygulamanın GameConfig başlangıç bakiyesi
+  const STARTING_COINS = 0;
+  const CONTINUE_COST = 500; // bölümde devam: +5 top (istemci GameConfig ile aynı)
+  const REFILL_COST = 900; // canları tamamen doldurma
+
+  /** Tek seferlik harcama: aynı spend_id tekrar gelirse altın ikinci kez düşmez */
+  async function spendOnce(userId, cost, reason, ref) {
+    return deps.db.tx(async (conn) => {
+      const row = await lockPlayer(userId, conn);
+      if (await repo.hasLedger(userId, reason, ref, conn)) return { coins: row.coins };
+      return { coins: await move(userId, -cost, reason, ref, conn) };
+    });
+  } // uygulamanın GameConfig başlangıç bakiyesi
 
   /** Kayıt yoksa varsayılanlarla oluşturur (INSERT IGNORE — yarışa dayanıklı); conn verilirse onun transaction'ında */
   async function ensurePlayer(userId, conn) {
@@ -127,6 +138,17 @@ function createService(deps) {
         await repo.insertItems(user.id, [item.id], 'purchase', conn);
       });
       return null;
+    },
+
+    /** POST /levels/:id/continue — 500 altın; yetmezse 409 insufficient_coins */
+    async createLevelContinue(user, input) {
+      await deps.catalog.levelById(input.id).then((l) => { if (!l) throw notFound('level_not_found', 'NOT_FOUND'); });
+      return spendOnce(user.id, CONTINUE_COST, 'level_continue', `${input.id}:${input.spend_id}`);
+    },
+
+    /** POST /lives/refill — 900 altın (canlar istemcide tutulur) */
+    async createLivesRefill(user, input) {
+      return spendOnce(user.id, REFILL_COST, 'lives_refill', input.spend_id);
     },
 
     /** POST /store/items/:id/equip */

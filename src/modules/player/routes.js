@@ -1,7 +1,7 @@
 'use strict';
 
 const { defineModule } = require('../../core/route');
-const { GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse } = require('./schemas');
+const { GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams } = require('./schemas');
 
 // Yollar Flutter'ın çağırdığıyla BİREBİR (sözleşme). Handler yalnızca servisi çağırır.
 module.exports = defineModule('player', '', [
@@ -52,5 +52,25 @@ module.exports = defineModule('player', '', [
     request: { params: CreateStoreItemsEquipParams, body: CreateStoreItemsEquipBody },
     response: CreateStoreItemsEquipResponse,
     handler: ({ user, params, query, body, deps }) => deps.player.createStoreItemsEquip(user, { ...params, ...query, ...body }),
+  },
+  {
+    method: 'post',
+    path: '/levels/:id/continue',
+    summary: 'Toplar bitince 500 altınla devam (+5 top istemcide). spend_id ile tekrar güvenli.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 30 },
+    request: { params: CreateLevelContinueParams, body: SpendBody },
+    response: SpendResponse,
+    handler: ({ user, params, body, deps }) => deps.player.createLevelContinue(user, { ...params, ...body }),
+  },
+  {
+    method: 'post',
+    path: '/lives/refill',
+    summary: 'Canları 900 altınla doldurur (canlar istemcide). spend_id ile tekrar güvenli.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 30 },
+    request: { body: SpendBody },
+    response: SpendResponse,
+    handler: ({ user, body, deps }) => deps.player.createLivesRefill(user, body),
   },
 ]);

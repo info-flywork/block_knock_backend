@@ -196,3 +196,24 @@ test('performans: GET /player (çok kullanıcılı veri)', async () => {
   assert.ok(p.maxQueries <= 5, `${p.maxQueries} sorgu`);
   assert.ok(p.bytes <= 60_000);
 });
+
+test('POST /levels/:id/continue ve /lives/refill: ücret düşer, yetersizse 409, aynı spend_id çift ücret almaz', async () => {
+  await t.request('GET', '/player', { token: 'test:spender' });
+  const c0 = await post('/levels/w1-l3/continue', 'test:spender', { spend_id: 'cont-0001' });
+  assert.equal(c0.status, 409);
+  assert.equal(c0.body.message, 'insufficient_coins');
+  await setCoins('spender', 1500);
+  const c1 = await post('/levels/w1-l3/continue', 'test:spender', { spend_id: 'cont-0001' });
+  assert.equal(c1.status, 200);
+  assert.equal(c1.body.data.coins, 1000);
+  // kuyruk tekrarı: aynı spend_id ikinci kez düşmez
+  assert.equal((await post('/levels/w1-l3/continue', 'test:spender', { spend_id: 'cont-0001' })).body.data.coins, 1000);
+  const r1 = await post('/lives/refill', 'test:spender', { spend_id: 'refill-0001' });
+  assert.equal(r1.status, 200);
+  assert.equal(r1.body.data.coins, 100);
+  assert.equal((await post('/lives/refill', 'test:spender', { spend_id: 'refill-0002' })).status, 409);
+  const led = await t.deps.db.query('SELECT delta, reason FROM coin_ledger WHERE user_id = ? ORDER BY id', [await uidOf('spender')]);
+  assert.deepEqual(led.map((r) => [r.delta, r.reason]), [[-500, 'level_continue'], [-900, 'lives_refill']]);
+  assert.equal((await post('/levels/yok/continue', 'test:spender', { spend_id: 'cont-0002' })).status, 404);
+  assert.equal((await post('/lives/refill', 'test:spender', {})).status, 422);
+});
