@@ -18,6 +18,8 @@ const GetPlayerResponse = z.object({
   claimed_reward_world_ids: z.array(z.string()),
   seen_block_types: z.array(z.string()),
   tutorial_completed: z.boolean(),
+  triple_shots: z.number().int().min(0),
+  giant_shots: z.number().int().min(0),
 });
 
 const CreatePlayerTutorialCompleteBody = z.object({}).strict();
@@ -50,6 +52,8 @@ const CreateStoreItemsEquipResponse = null;
 
 const SpendBody = z.object({ spend_id: z.string().min(8).max(64) }).strict();
 const SpendResponse = z.object({ coins: z.number().int().min(0) });
+const PowerupUseBody = z.object({ use_id: z.string().min(8).max(64) }).strict();
+const CreatePowerupBuyParams = z.object({ kind: z.enum(['triple', 'giant']) }).strict();
 const CreateLevelContinueParams = z.object({ id: z.string().min(1).max(64) });
 
-module.exports = { SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };
+module.exports = { PowerupUseBody, CreatePowerupBuyParams, SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };

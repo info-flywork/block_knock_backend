@@ -15,7 +15,7 @@ function createProgressRepository(db) {
     /** Splash için oyuncu satırı (player servisindeki sütunlarla aynı) */
     findPlayer(userId) {
       return db.one(
-        `SELECT coins, current_world_id, current_level_id, total_stars, equipped_cannon_id, equipped_ball_id, tutorial_completed
+        `SELECT coins, current_world_id, current_level_id, total_stars, equipped_cannon_id, equipped_ball_id, tutorial_completed, triple_shots, giant_shots
          FROM players WHERE user_id = ?`, [userId]);
     },
 

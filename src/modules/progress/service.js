@@ -53,6 +53,8 @@ function createService(deps) {
         claimed_reward_world_ids: worlds.filter((r) => Number(r.b) === 1).map((r) => r.a),
         seen_block_types: of('seen').sort(byA).map((r) => r.a),
         tutorial_completed: Boolean(row.tutorial_completed),
+        triple_shots: row.triple_shots ?? 0,
+        giant_shots: row.giant_shots ?? 0,
       },
       progress: of('level').map((r) => ({ level_id: r.a, stars: Number(r.b), best_percent: Number(r.c) })),
     };

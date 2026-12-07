@@ -217,3 +217,25 @@ test('POST /levels/:id/continue ve /lives/refill: ücret düşer, yetersizse 409
   assert.equal((await post('/levels/yok/continue', 'test:spender', { spend_id: 'cont-0002' })).status, 404);
   assert.equal((await post('/lives/refill', 'test:spender', {})).status, 422);
 });
+
+test('POST /powerups/:kind/buy: 100 altın düşer, tekrar güvenli, bilinmeyen tür 422', async () => {
+  await t.request('GET', '/player', { token: 'test:power' });
+  await setCoins('power', 250);
+  const a = await post('/powerups/triple/buy', 'test:power', { spend_id: 'pw-000001' });
+  assert.equal(a.status, 200);
+  assert.equal(a.body.data.coins, 150);
+  assert.equal((await post('/powerups/triple/buy', 'test:power', { spend_id: 'pw-000001' })).body.data.coins, 150);
+  assert.equal((await post('/powerups/giant/buy', 'test:power', { spend_id: 'pw-000002' })).body.data.coins, 50);
+  const no = await post('/powerups/giant/buy', 'test:power', { spend_id: 'pw-000003' });
+  assert.equal(no.status, 409);
+  assert.equal((await post('/powerups/laser/buy', 'test:power', { spend_id: 'pw-000004' })).status, 422);
+  let p = (await t.request('GET', '/player', { token: 'test:power' })).body.data;
+  assert.equal(p.triple_shots, 1);
+  assert.equal(p.giant_shots, 1);
+  assert.equal((await post('/powerups/triple/use', 'test:power', { use_id: 'use-000001' })).status, 200);
+  await post('/powerups/triple/use', 'test:power', { use_id: 'use-000001' });
+  await post('/powerups/triple/use', 'test:power', { use_id: 'use-000002' });
+  p = (await t.request('GET', '/player', { token: 'test:power' })).body.data;
+  assert.equal(p.triple_shots, 0);
+  assert.equal(p.giant_shots, 1);
+});

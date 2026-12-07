@@ -7,7 +7,7 @@
  */
 function createPlayerRepository(db) {
   const COLS = `user_id, coins, current_world_id, current_level_id, total_stars, equipped_cannon_id, equipped_ball_id,
-                tutorial_completed`;
+                tutorial_completed, triple_shots, giant_shots`;
   return {
     /** Oyuncu satırı (PK) */
     find(userId, conn) {
@@ -75,6 +75,17 @@ function createPlayerRepository(db) {
     setEquipped(userId, category, itemId, conn) {
       const col = category === 'cannon' ? 'equipped_cannon_id' : 'equipped_ball_id';
       return db.run(`UPDATE players SET ${col} = ? WHERE user_id = ?`, [itemId, userId], conn);
+    },
+
+    /** Güç hakkı sayacı: delta (+1 alım, -1 kullanım); 0'ın altına inmez */
+    addShots(userId, kind, delta, conn) {
+      const col = kind === 'triple' ? 'triple_shots' : 'giant_shots';
+      return db.run(`UPDATE players SET ${col} = GREATEST(0, CAST(${col} AS SIGNED) + ?) WHERE user_id = ?`, [delta, userId], conn);
+    },
+    /** Kullanım kaydı; tekrarsa false (INSERT IGNORE) */
+    async insertPowerupUse(userId, useId, kind, conn) {
+      const r = await db.run('INSERT IGNORE INTO powerup_uses (user_id, use_id, kind) VALUES (?, ?, ?)', [userId, useId, kind], conn);
+      return r.affectedRows > 0;
     },
 
     /** Aynı harcama (reason + ref) daha önce yazıldı mı — kuyruk tekrarı */

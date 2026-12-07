@@ -1,7 +1,7 @@
 'use strict';
 
 const { defineModule } = require('../../core/route');
-const { GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams } = require('./schemas');
+const { GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams, CreatePowerupBuyParams, PowerupUseBody } = require('./schemas');
 
 // Yollar Flutter'ın çağırdığıyla BİREBİR (sözleşme). Handler yalnızca servisi çağırır.
 module.exports = defineModule('player', '', [
@@ -72,5 +72,25 @@ module.exports = defineModule('player', '', [
     request: { body: SpendBody },
     response: SpendResponse,
     handler: ({ user, body, deps }) => deps.player.createLivesRefill(user, body),
+  },
+  {
+    method: 'post',
+    path: '/powerups/:kind/buy',
+    summary: "Oyun içi güç kartı: 3'lü gülle ya da dev gülle, 100 altına bir hak. spend_id ile tekrar güvenli.",
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 60 },
+    request: { params: CreatePowerupBuyParams, body: SpendBody },
+    response: SpendResponse,
+    handler: ({ user, params, body, deps }) => deps.player.createPowerupBuy(user, { ...params, ...body }),
+  },
+  {
+    method: 'post',
+    path: '/powerups/:kind/use',
+    summary: 'Güç hakkı kullanıldı: sayaç bir düşer. use_id ile tekrar güvenli.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 120 },
+    request: { params: CreatePowerupBuyParams, body: PowerupUseBody },
+    response: null,
+    handler: ({ user, params, body, deps }) => deps.player.createPowerupUse(user, { ...params, ...body }),
   },
 ]);

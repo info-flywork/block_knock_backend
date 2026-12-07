@@ -17,7 +17,7 @@ CREATE TABLE `coin_ledger` (
   `user_id` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
   `delta` int NOT NULL,
   `balance_after` int unsigned NOT NULL,
-  `reason` enum('level_reward','item_purchase','purchase','purchase_refund','adjust','level_continue','lives_refill','world_reward') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reason` enum('level_reward','item_purchase','purchase','purchase_refund','adjust','level_continue','lives_refill','world_reward','powerup') COLLATE utf8mb4_unicode_ci NOT NULL,
   `ref` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
@@ -224,6 +224,8 @@ CREATE TABLE `players` (
   `equipped_cannon_id` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
   `equipped_ball_id` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
   `tutorial_completed` tinyint(1) NOT NULL DEFAULT '0',
+  `triple_shots` int unsigned NOT NULL DEFAULT '0',
+  `giant_shots` int unsigned NOT NULL DEFAULT '0',
   `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`user_id`),
   CONSTRAINT `fk_players_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE

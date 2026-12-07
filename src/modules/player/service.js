@@ -12,6 +12,7 @@ function createService(deps) {
   const STARTING_COINS = 0;
   const CONTINUE_COST = 500; // bölümde devam: +5 top (istemci GameConfig ile aynı)
   const REFILL_COST = 900; // canları tamamen doldurma
+  const POWERUP_COST = 100; // 3'lü gülle / dev gülle: bir hak
 
   /** Tek seferlik harcama: aynı spend_id tekrar gelirse altın ikinci kez düşmez */
   async function spendOnce(userId, cost, reason, ref) {
@@ -78,6 +79,8 @@ function createService(deps) {
       claimed_reward_world_ids: worlds.filter((w) => w.reward_claimed_at).map((w) => w.world_id),
       seen_block_types: seen.map((r) => r.block_type),
       tutorial_completed: Boolean(p.tutorial_completed),
+      triple_shots: p.triple_shots ?? 0,
+      giant_shots: p.giant_shots ?? 0,
     };
   }
 
@@ -149,6 +152,29 @@ function createService(deps) {
     /** POST /lives/refill — 900 altın (canlar istemcide tutulur) */
     async createLivesRefill(user, input) {
       return spendOnce(user.id, REFILL_COST, 'lives_refill', input.spend_id);
+    },
+
+    /** POST /powerups/:kind/buy — 100 altına bir hak (triple | giant) */
+    async createPowerupBuy(user, input) {
+      const ref = `${input.kind}:${input.spend_id}`;
+      return deps.db.tx(async (conn) => {
+        const row = await lockPlayer(user.id, conn);
+        if (await repo.hasLedger(user.id, 'powerup', ref, conn)) return { coins: row.coins };
+        const coins = await move(user.id, -POWERUP_COST, 'powerup', ref, conn);
+        await repo.addShots(user.id, input.kind, 1, conn);
+        return { coins };
+      });
+    },
+
+    /** POST /powerups/:kind/use — bir hak düşer; aynı use_id tekrarında no-op */
+    async createPowerupUse(user, input) {
+      await deps.db.tx(async (conn) => {
+        await lockPlayer(user.id, conn);
+        if (await repo.insertPowerupUse(user.id, input.use_id, input.kind, conn)) {
+          await repo.addShots(user.id, input.kind, -1, conn);
+        }
+      });
+      return null;
     },
 
     /** POST /store/items/:id/equip */
