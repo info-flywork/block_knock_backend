@@ -97,6 +97,14 @@ function createService(deps) {
         const gained = Math.max(0, res.stars - (old?.stars ?? 0));
         const totalStars = player.total_stars + gained;
         await deps.player.credit(user.id, res.total, 'level_reward', input.attempt_id, conn);
+        // Her 10. bölümün ilk geçişinde güçlendirici hediyesi: 10,30,50… 3'lü; 20,40… dev.
+        if (res.passed && !((old?.stars ?? 0) > 0) && level.number % 10 === 0) {
+          await deps.player.addShots(user.id, (level.number / 10) % 2 === 1 ? 'triple' : 'giant', 1, conn);
+        }
+        // Her 50. bölümün ilk geçişinde hediye kutusu: 500 altın
+        if (res.passed && !((old?.stars ?? 0) > 0) && level.number % 50 === 0) {
+          await deps.player.credit(user.id, WORLD_REWARD_COINS, 'world_reward', level.id, conn);
+        }
 
         // ilerleme (uygulamanın applyResult'ıyla birebir)
         let current = null;

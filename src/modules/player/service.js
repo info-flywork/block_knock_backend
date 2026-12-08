@@ -106,6 +106,9 @@ function createService(deps) {
     async unlockWorld(userId, worldId, conn) {
       await repo.insertWorld(userId, worldId, conn);
     },
+    async addShots(userId, kind, delta, conn) {
+      await repo.addShots(userId, kind, delta, conn);
+    },
     getPlayer,
 
     /** GET /player — kayıt yoksa oluşturur */
