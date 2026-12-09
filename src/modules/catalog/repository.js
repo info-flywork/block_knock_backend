@@ -33,7 +33,7 @@ function createCatalogRepository(db) {
 
     coinPacks() {
       return db.query(
-        `SELECT id, product_id, coins, price_usd_cents, tag, highlighted, sort_order
+        `SELECT id, product_id, product_id_android, coins, price_usd_cents, tag, highlighted, sort_order
          FROM coin_packs WHERE is_active = 1 ORDER BY sort_order ASC`,
       );
     },

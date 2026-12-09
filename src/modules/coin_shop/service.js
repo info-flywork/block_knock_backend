@@ -28,18 +28,20 @@ function createService(deps) {
     async createStoreCoinPacksPurchase(user, input) {
       const pack = await deps.catalog.packById(input.id);
       if (!pack) throw notFound('pack_not_found', 'NOT_FOUND');
-      if (input.product_id !== pack.product_id) throw unprocessable('product_mismatch');
+      // iOS App Store veya Google Play kimliği
+      const productId = input.product_id;
+      if (productId !== pack.product_id && productId !== pack.product_id_android) throw unprocessable('product_mismatch');
       await deps.player.ensurePlayer(user.id);
 
       if (deps.revenueCat.enabled) {
         await sync(user.id);
       } else if (deps.config.NODE_ENV !== 'production') {
-        await deps.billing.grantConsumable(user.id, pack.product_id, `dev:${input.idempotencyKey || randomUUID()}`, 'dev');
+        await deps.billing.grantConsumable(user.id, productId, `dev:${input.idempotencyKey || randomUUID()}`, 'dev');
       } else {
         throw unavailable('billing_unavailable', 'BILLING_UNAVAILABLE');
       }
 
-      const purchase = await repo.recentPurchase(user.id, pack.product_id);
+      const purchase = await repo.recentPurchase(user.id, productId);
       if (!purchase) throw conflict('purchase_not_found', 'CONFLICT');
       return { id: purchase.id, pack_id: pack.id, coins_added: pack.coins, balance: await repo.balance(user.id) };
     },

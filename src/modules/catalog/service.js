@@ -89,6 +89,7 @@ function createService(deps) {
       return (await api.packs()).map((p) => ({
         id: p.id,
         product_id: p.product_id,
+        product_id_android: p.product_id_android ?? null,
         coins: p.coins,
         price_label: fmt.format(p.price_usd_cents / 100),
         tag: p.tag,
@@ -100,7 +101,7 @@ function createService(deps) {
     async worldById(id) { return (await api.worlds()).find((w) => w.id === id) ?? null; },
     async itemById(id) { return (await api.items()).find((i) => i.id === id) ?? null; },
     async packById(id) { return (await api.packs()).find((p) => p.id === id) ?? null; },
-    async packByProductId(productId) { return (await api.packs()).find((p) => p.product_id === productId) ?? null; },
+    async packByProductId(productId) { return (await api.packs()).find((p) => p.product_id === productId || p.product_id_android === productId) ?? null; },
 
     /** Varsayılan sahip olunan öğeler: fiyatsız, dünya kilidi olmayan, ödül olmayan */
     async defaultOwnedItemIds() {

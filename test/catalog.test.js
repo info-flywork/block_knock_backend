@@ -92,7 +92,8 @@ test('servis: bölüm kataloğu, arama yardımcıları, varsayılan sahip olunan
   assert.equal((await c.levelById('w1-l9')).number, 9);
   assert.equal((await c.worldById('w2')).code, 'beach');
   assert.equal((await c.itemById('cannon_tomato')).is_world_reward, true);
-  assert.equal((await c.packByProductId('blockknock_coins_3000')).id, 'coins_3000');
+  assert.equal((await c.packByProductId('Block_Knock_3000')).id, 'coins_3000');
+  assert.equal((await c.packByProductId('block_knock_3000_coins')).id, 'coins_3000');
   assert.equal((await c.packById('coins_8000')).coins, 8000);
   assert.equal(await c.levelById('yok'), null);
   assert.deepEqual((await c.defaultOwnedItemIds()).sort(), ['ball_classic', 'ball_football', 'cannon_classic_blue', 'cannon_mint']);

@@ -33,6 +33,7 @@ const ListStoreCoinPacksResponse = z.object({
   items: z.array(z.object({
     id: z.string(),
     product_id: z.string(),
+    product_id_android: z.string().nullable(),
     coins: z.number().int(),
     price_label: z.string(),
     tag: z.enum(['starter', 'popular', 'best_value']),

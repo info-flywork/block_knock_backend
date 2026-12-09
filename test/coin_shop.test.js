@@ -44,7 +44,7 @@ test('POST /store/coin-packs/:id/purchase kimlik ister', async () => {
   assert.equal((await t.request('POST', '/store/coin-packs/x1/purchase')).status, 401);
 });
 
-const PRODUCT = 'blockknock_coins_3000';
+const PRODUCT = 'Block_Knock_3000';
 /** @param {string} token @param {any} [body] @param {Record<string, string>} [headers] @param {string} [pack] */
 const buy = (token, body = { product_id: PRODUCT }, headers = {}, pack = 'coins_3000') =>
   t.request('POST', `/store/coin-packs/${pack}/purchase`, { token, body, headers });
@@ -64,7 +64,7 @@ test('satın alma: yok paket 404, product uyuşmazlığı 422, fazla alan 422', 
   const none = await buy('test:b', { product_id: PRODUCT }, {}, 'coins_nope');
   assert.equal(none.status, 404);
   assert.equal(none.body.message, 'pack_not_found');
-  const mismatch = await buy('test:b', { product_id: 'blockknock_coins_1000' });
+  const mismatch = await buy('test:b', { product_id: 'Block_Knock_1000_coins' });
   assert.equal(mismatch.status, 422);
   assert.equal(mismatch.body.message, 'product_mismatch');
   assert.equal((await buy('test:b', { product_id: PRODUCT, coins: 99999 })).status, 422);
@@ -144,7 +144,7 @@ test('restore: RevenueCat işlemlerini bir kez verir, ikincisi 0', async () => {
   t.deps.revenueCat.enabled = true;
   t.deps.revenueCat.getSubscriber = async () => ({
     entitlements: {},
-    non_subscriptions: { blockknock_coins_1000: [{ id: 'rc-r', store_transaction_id: 'tx-restore-1', store: 'play_store', purchase_date: new Date().toISOString() }] },
+    non_subscriptions: { Block_Knock_1000_coins: [{ id: 'rc-r', store_transaction_id: 'tx-restore-1', store: 'play_store', purchase_date: new Date().toISOString() }] },
   });
   try {
     const r1 = await t.request('POST', '/purchases/restore', { token: 'test:r2' });
