@@ -1,7 +1,7 @@
 'use strict';
 
 const { defineModule } = require('../../core/route');
-const { GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams, CreatePowerupBuyParams, PowerupUseBody } = require('./schemas');
+const { SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams, CreatePowerupBuyParams, PowerupUseBody } = require('./schemas');
 
 // Yollar Flutter'ın çağırdığıyla BİREBİR (sözleşme). Handler yalnızca servisi çağırır.
 module.exports = defineModule('player', '', [
@@ -75,8 +75,18 @@ module.exports = defineModule('player', '', [
   },
   {
     method: 'post',
+    path: '/lives/buy-one',
+    summary: 'Tek can 300 altın (canlar istemcide). spend_id ile tekrar güvenli.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 30 },
+    request: { body: SpendBody },
+    response: SpendResponse,
+    handler: ({ user, body, deps }) => deps.player.createLivesBuyOne(user, body),
+  },
+  {
+    method: 'post',
     path: '/powerups/:kind/buy',
-    summary: "Oyun içi güç kartı: 3'lü gülle ya da dev gülle, 100 altına bir hak. spend_id ile tekrar güvenli.",
+    summary: "Oyun içi güç hakkı: triple 700, giant (gökkuşağı bomba) 900, mega (dev top) 1200, rocket 1500 altın. spend_id ile tekrar güvenli.",
     auth: 'required',
     rateLimit: { windowMs: 60000, max: 60 },
     request: { params: CreatePowerupBuyParams, body: SpendBody },
@@ -92,5 +102,43 @@ module.exports = defineModule('player', '', [
     request: { params: CreatePowerupBuyParams, body: PowerupUseBody },
     response: null,
     handler: ({ user, params, body, deps }) => deps.player.createPowerupUse(user, { ...params, ...body }),
+  },
+  {
+    method: 'post',
+    path: '/player/nickname',
+    summary: 'Sıralamada görünen oyuncu adı (2–16 karakter).',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 10 },
+    request: { body: UpdateNicknameBody },
+    response: UpdateNicknameResponse,
+    handler: ({ user, body, deps }) => deps.player.updateNickname(user, body),
+  },
+  {
+    method: 'post',
+    path: '/player/avatar',
+    summary: 'Profil avatarı (hazır hayvan avatarlarından biri); sıralamada görünür.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 20 },
+    request: { body: UpdateAvatarBody },
+    response: UpdateAvatarResponse,
+    handler: ({ user, body, deps }) => deps.player.updateAvatar(user, body),
+  },
+  {
+    method: 'post',
+    path: '/player/summit/claim',
+    summary: 'Şeker Zirvesi ödülü (5000 altın): son ödülden beri ≥9 geçilen bölüm, 24 saatte en fazla 2; claim_id tekrarı çift ödül vermez.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 10 },
+    request: { body: SummitClaimBody },
+    response: SummitClaimResponse,
+    handler: ({ user, body, deps }) => deps.player.createSummitClaim(user, body),
+  },
+  {
+    method: 'get',
+    path: '/leaderboard',
+    summary: 'Genel sıralama: geçilen en yüksek bölüm ↓, toplam yıldız ↓; ilk 100 + oyuncunun kendi sırası.',
+    auth: 'required',
+    response: GetLeaderboardResponse,
+    handler: ({ user, deps }) => deps.player.getLeaderboard(user),
   },
 ]);

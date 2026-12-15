@@ -1,5 +1,8 @@
 'use strict';
 
+/** Güç türü → oyuncu sayaç sütunu (SQL'e yalnızca buradan girer) */
+const SHOT_COLUMNS = { triple: 'triple_shots', giant: 'giant_shots', mega: 'mega_shots', rocket: 'rocket_shots' };
+
 /**
  * Yalnızca SQL (players, player_items, player_worlds, player_seen_blocks, coin_ledger). Kullanıcıya ait her sorgu user_id ile filtrelenir; değerler parametreli (?).
  * `conn` verilirse sorgu o transaction bağlantısında çalışır.
@@ -7,7 +10,7 @@
  */
 function createPlayerRepository(db) {
   const COLS = `user_id, coins, current_world_id, current_level_id, total_stars, equipped_cannon_id, equipped_ball_id,
-                tutorial_completed, triple_shots, giant_shots`;
+                tutorial_completed, triple_shots, giant_shots, mega_shots, rocket_shots, nickname, avatar, best_level, best_level_at`;
   return {
     /** Oyuncu satırı (PK) */
     find(userId, conn) {
@@ -25,6 +28,36 @@ function createPlayerRepository(db) {
         `INSERT IGNORE INTO players (user_id, coins, current_world_id, current_level_id, equipped_cannon_id, equipped_ball_id)
          VALUES (?, ?, ?, ?, ?, ?)`,
         [p.userId, p.coins, p.worldId, p.levelId, p.cannonId, p.ballId], conn,
+      );
+    },
+
+    setNickname(userId, nickname) {
+      return db.run('UPDATE players SET nickname = ? WHERE user_id = ?', [nickname, userId]);
+    },
+
+    setAvatar(userId, avatar) {
+      return db.run('UPDATE players SET avatar = ? WHERE user_id = ?', [avatar, userId]);
+    },
+
+    /** Sıralama ilk N: adı olan ve en az bir bölüm geçmiş oyuncular */
+    leaderboardTop(limit) {
+      return db.query(
+        `SELECT user_id, nickname, avatar, best_level, total_stars FROM players
+         WHERE nickname IS NOT NULL AND best_level > 0
+         ORDER BY best_level DESC, total_stars DESC, best_level_at ASC, user_id ASC
+         LIMIT ?`,
+        [limit],
+      );
+    },
+
+    /** Oyuncunun önündeki oyuncu sayısı (sıra = bu + 1) */
+    leaderboardAhead(p) {
+      return db.one(
+        `SELECT COUNT(*) AS n FROM players
+         WHERE nickname IS NOT NULL AND best_level > 0 AND (
+           best_level > ? OR (best_level = ? AND total_stars > ?)
+           OR (best_level = ? AND total_stars = ? AND (best_level_at < ? OR (best_level_at = ? AND user_id < ?))))`,
+        [p.best_level, p.best_level, p.total_stars, p.best_level, p.total_stars, p.best_level_at, p.best_level_at, p.user_id],
       );
     },
 
@@ -79,13 +112,41 @@ function createPlayerRepository(db) {
 
     /** Güç hakkı sayacı: delta (+1 alım, -1 kullanım); 0'ın altına inmez */
     addShots(userId, kind, delta, conn) {
-      const col = kind === 'triple' ? 'triple_shots' : 'giant_shots';
+      const col = SHOT_COLUMNS[kind];
+      if (!col) throw new Error(`unknown powerup kind: ${kind}`);
       return db.run(`UPDATE players SET ${col} = GREATEST(0, CAST(${col} AS SIGNED) + ?) WHERE user_id = ?`, [delta, userId], conn);
+    },
+    /** Reklamsız paket alındı (geri alınmaz) */
+    setNoAds(userId, conn) {
+      return db.run('UPDATE players SET no_ads = 1 WHERE user_id = ?', [userId], conn);
     },
     /** Kullanım kaydı; tekrarsa false (INSERT IGNORE) */
     async insertPowerupUse(userId, useId, kind, conn) {
       const r = await db.run('INSERT IGNORE INTO powerup_uses (user_id, use_id, kind) VALUES (?, ?, ?)', [userId, useId, kind], conn);
       return r.affectedRows > 0;
+    },
+
+    /** Şeker Zirvesi: bu pencerenin ödülü zaten alındı mı */
+    async hasSummitClaim(userId, claimId, conn) {
+      const rows = await db.query('SELECT 1 FROM summit_claims WHERE user_id = ? AND claim_id = ? LIMIT 1',
+        [userId, claimId], conn);
+      return rows.length > 0;
+    },
+    /** Son 24 saatteki zirve ödülleri (en yenisi önce) */
+    recentSummitClaims(userId, conn) {
+      return db.query(
+        `SELECT created_at FROM summit_claims
+         WHERE user_id = ? AND created_at > NOW(3) - INTERVAL 24 HOUR ORDER BY created_at DESC`,
+        [userId], conn);
+    },
+    insertSummitClaim(userId, claimId, conn) {
+      return db.run('INSERT INTO summit_claims (user_id, claim_id) VALUES (?, ?)', [userId, claimId], conn);
+    },
+    /** [since] sonrasında geçilen bölüm denemeleri (zirve basamakları) */
+    async passedAttemptsSince(userId, since, conn) {
+      const r = await db.one('SELECT COUNT(*) AS n FROM level_attempts WHERE user_id = ? AND passed = 1 AND created_at > ?',
+        [userId, since], conn);
+      return Number(r?.n ?? 0);
     },
 
     /** Aynı harcama (reason + ref) daha önce yazıldı mı — kuyruk tekrarı */

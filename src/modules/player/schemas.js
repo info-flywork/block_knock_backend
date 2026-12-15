@@ -20,6 +20,43 @@ const GetPlayerResponse = z.object({
   tutorial_completed: z.boolean(),
   triple_shots: z.number().int().min(0),
   giant_shots: z.number().int().min(0),
+  mega_shots: z.number().int().min(0),
+  rocket_shots: z.number().int().min(0),
+  nickname: z.string().nullable(),
+  avatar: z.string().nullable(),
+});
+
+// POST /player/nickname — harf, rakam, boşluk, _ . - (2–16 karakter)
+const UpdateNicknameBody = z
+  .object({
+    nickname: z.string().trim().min(2).max(16).regex(/^[\p{L}\p{N} _.-]+$/u),
+  })
+  .strict();
+const UpdateNicknameResponse = z.object({ nickname: z.string() });
+
+// POST /player/avatar — hazır hayvan avatarlarından biri
+const AVATARS = ['cat', 'bunny', 'puppy', 'panda', 'fox', 'bear', 'chick'];
+const UpdateAvatarBody = z.object({ avatar: z.enum(AVATARS) }).strict();
+const UpdateAvatarResponse = z.object({ avatar: z.string() });
+
+// GET /leaderboard
+const LeaderboardEntry = z.object({
+  rank: z.number().int().min(1),
+  nickname: z.string(),
+  avatar: z.string().nullable(),
+  level: z.number().int().min(0),
+  stars: z.number().int().min(0),
+  is_me: z.boolean(),
+});
+const GetLeaderboardResponse = z.object({
+  entries: z.array(LeaderboardEntry),
+  me: z.object({
+    rank: z.number().int().min(1).nullable(),
+    nickname: z.string().nullable(),
+    avatar: z.string().nullable(),
+    level: z.number().int().min(0),
+    stars: z.number().int().min(0),
+  }),
 });
 
 const CreatePlayerTutorialCompleteBody = z.object({}).strict();
@@ -53,7 +90,10 @@ const CreateStoreItemsEquipResponse = null;
 const SpendBody = z.object({ spend_id: z.string().min(8).max(64) }).strict();
 const SpendResponse = z.object({ coins: z.number().int().min(0) });
 const PowerupUseBody = z.object({ use_id: z.string().min(8).max(64) }).strict();
-const CreatePowerupBuyParams = z.object({ kind: z.enum(['triple', 'giant']) }).strict();
+const CreatePowerupBuyParams = z.object({ kind: z.enum(['triple', 'giant', 'mega', 'rocket']) }).strict();
 const CreateLevelContinueParams = z.object({ id: z.string().min(1).max(64) });
+// POST /player/summit/claim — Şeker Zirvesi ödülü; claim_id = etkinlik penceresi
+const SummitClaimBody = z.object({ claim_id: z.string().min(8).max(64) }).strict();
+const SummitClaimResponse = z.object({ coins: z.number().int().min(0) });
 
-module.exports = { PowerupUseBody, CreatePowerupBuyParams, SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };
+module.exports = { SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, PowerupUseBody, CreatePowerupBuyParams, SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };

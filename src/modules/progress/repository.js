@@ -15,7 +15,7 @@ function createProgressRepository(db) {
     /** Splash için oyuncu satırı (player servisindeki sütunlarla aynı) */
     findPlayer(userId) {
       return db.one(
-        `SELECT coins, current_world_id, current_level_id, total_stars, equipped_cannon_id, equipped_ball_id, tutorial_completed, triple_shots, giant_shots
+        `SELECT coins, current_world_id, current_level_id, total_stars, equipped_cannon_id, equipped_ball_id, tutorial_completed, triple_shots, giant_shots, mega_shots, rocket_shots, nickname, avatar
          FROM players WHERE user_id = ?`, [userId]);
     },
 
@@ -72,6 +72,14 @@ function createProgressRepository(db) {
         `UPDATE players SET total_stars = total_stars + ?, current_level_id = COALESCE(?, current_level_id),
            current_world_id = COALESCE(?, current_world_id) WHERE user_id = ?`,
         [gained, current?.levelId ?? null, current?.worldId ?? null, userId], conn);
+    },
+
+    /** Sıralama: geçilen en yüksek bölüm yükseldiyse kaydeder */
+    raiseBestLevel(userId, number, conn) {
+      return db.run(
+        `UPDATE players SET best_level = ?, best_level_at = CURRENT_TIMESTAMP(3)
+         WHERE user_id = ? AND best_level < ?`,
+        [number, userId, number], conn);
     },
 
     /** Dünya satırı (hediye durumu), kilitli */

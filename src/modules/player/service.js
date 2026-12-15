@@ -3,6 +3,10 @@
 const { createPlayerRepository } = require('./repository');
 const { conflict, notFound } = require('../../core/errors');
 
+/** Şeker Zirvesi (uygulamadaki SummitRepository ile aynı) */
+const SUMMIT_STEPS = 9;
+const SUMMIT_REWARD = 5000;
+
 /**
  * Oyuncu kaydı (cihaz kullanıcısı başına bir), cüzdan (sunucuda yetkili coin + para defteri), sahip olunan / kuşanılan öğeler, açılan dünyalar, görülen blok türleri, eğitim bayrağı. Coin değiştiren her işlem bu servisin kilitli yardımcılarından geçer. — iş kuralları (design.json behavior). register.js `deps.player` olarak kaydeder.
  * @param {import('../../container').Container} deps
@@ -10,9 +14,12 @@ const { conflict, notFound } = require('../../core/errors');
 function createService(deps) {
   const repo = createPlayerRepository(deps.db);
   const STARTING_COINS = 0;
-  const CONTINUE_COST = 500; // bölümde devam: +5 top (istemci GameConfig ile aynı)
+  const CONTINUE_COST = 900; // bölümde devam: +5 top (istemci GameConfig ile aynı)
   const REFILL_COST = 900; // canları tamamen doldurma
-  const POWERUP_COST = 100; // 3'lü gülle / dev gülle: bir hak
+  const LIFE_COST = 300; // tek can
+  // Bir güç hakkı: 3'lü top 700, bomba ('giant' türü) 900, dev top 1200, roket 1500
+  const POWERUP_COST = { triple: 700, giant: 900, mega: 1200, rocket: 1500 };
+  const LEADERBOARD_SIZE = 100;
 
   /** Tek seferlik harcama: aynı spend_id tekrar gelirse altın ikinci kez düşmez */
   async function spendOnce(userId, cost, reason, ref) {
@@ -81,6 +88,10 @@ function createService(deps) {
       tutorial_completed: Boolean(p.tutorial_completed),
       triple_shots: p.triple_shots ?? 0,
       giant_shots: p.giant_shots ?? 0,
+      mega_shots: p.mega_shots ?? 0,
+      rocket_shots: p.rocket_shots ?? 0,
+      nickname: p.nickname ?? null,
+      avatar: p.avatar ?? null,
     };
   }
 
@@ -109,7 +120,39 @@ function createService(deps) {
     async addShots(userId, kind, delta, conn) {
       await repo.addShots(userId, kind, delta, conn);
     },
+    /** Mağaza paketi reklamları kaldırdı */
+    setNoAds: (userId, conn) => repo.setNoAds(userId, conn),
     getPlayer,
+
+    /** POST /player/nickname — sıralamada görünen ad */
+    async updateNickname(user, input) {
+      await ensurePlayer(user.id);
+      await repo.setNickname(user.id, input.nickname);
+      return { nickname: input.nickname };
+    },
+
+    /** POST /player/avatar — profil avatarı (sıralamada görünür) */
+    async updateAvatar(user, input) {
+      await ensurePlayer(user.id);
+      await repo.setAvatar(user.id, input.avatar);
+      return { avatar: input.avatar };
+    },
+
+    /** GET /leaderboard — geçilen en yüksek bölüme göre ilk 100 + oyuncunun kendi sırası */
+    async getLeaderboard(user) {
+      await ensurePlayer(user.id);
+      const [rows, me] = await Promise.all([repo.leaderboardTop(LEADERBOARD_SIZE), repo.find(user.id)]);
+      const ranked = Boolean(me.nickname) && me.best_level > 0;
+      const ahead = ranked ? Number((await repo.leaderboardAhead({ ...me, user_id: user.id })).n) : 0;
+      return {
+        entries: rows.map((r, i) => ({
+          rank: i + 1, nickname: r.nickname, avatar: r.avatar ?? null, level: r.best_level, stars: r.total_stars, is_me: r.user_id === user.id,
+        })),
+        me: {
+          rank: ranked ? ahead + 1 : null, nickname: me.nickname ?? null, avatar: me.avatar ?? null, level: me.best_level, stars: me.total_stars,
+        },
+      };
+    },
 
     /** GET /player — kayıt yoksa oluşturur */
     async ensureAndGet(user) {
@@ -157,13 +200,18 @@ function createService(deps) {
       return spendOnce(user.id, REFILL_COST, 'lives_refill', input.spend_id);
     },
 
-    /** POST /powerups/:kind/buy — 100 altına bir hak (triple | giant) */
+    /** POST /lives/buy-one — tek can 300 altın (canlar istemcide) */
+    async createLivesBuyOne(user, input) {
+      return spendOnce(user.id, LIFE_COST, 'lives_refill', `one:${input.spend_id}`);
+    },
+
+    /** POST /powerups/:kind/buy — bir hak: triple 700, giant (bomba) 900, mega 1200, rocket 1500 altın */
     async createPowerupBuy(user, input) {
       const ref = `${input.kind}:${input.spend_id}`;
       return deps.db.tx(async (conn) => {
         const row = await lockPlayer(user.id, conn);
         if (await repo.hasLedger(user.id, 'powerup', ref, conn)) return { coins: row.coins };
-        const coins = await move(user.id, -POWERUP_COST, 'powerup', ref, conn);
+        const coins = await move(user.id, -POWERUP_COST[input.kind], 'powerup', ref, conn);
         await repo.addShots(user.id, input.kind, 1, conn);
         return { coins };
       });
@@ -178,6 +226,27 @@ function createService(deps) {
         }
       });
       return null;
+    },
+
+    /**
+     * POST /player/summit/claim — Şeker Zirvesi ödülü bakiyeye işlenir.
+     * Sunucu art arda kazanmayı göremez; sınır: son ödülden (en fazla 24 saat
+     * geriye) beri en az SUMMIT_STEPS geçilen bölüm ve 24 saatte en fazla 2 ödül.
+     */
+    async createSummitClaim(user, input) {
+      return deps.db.tx(async (conn) => {
+        const row = await lockPlayer(user.id, conn);
+        if (await repo.hasSummitClaim(user.id, input.claim_id, conn)) return { coins: row.coins };
+        const recent = await repo.recentSummitClaims(user.id, conn);
+        if (recent.length >= 2) throw conflict('summit_limit', 'CONFLICT');
+        const dayAgo = new Date(Date.now() - 24 * 3600 * 1000);
+        const since = recent.length ? new Date(recent[0].created_at) : dayAgo;
+        if (await repo.passedAttemptsSince(user.id, since, conn) < SUMMIT_STEPS) {
+          throw conflict('summit_not_reached', 'CONFLICT');
+        }
+        await repo.insertSummitClaim(user.id, input.claim_id, conn);
+        return { coins: await move(user.id, SUMMIT_REWARD, 'summit_reward', input.claim_id, conn) };
+      });
     },
 
     /** POST /store/items/:id/equip */

@@ -44,9 +44,9 @@ test('POST /store/coin-packs/:id/purchase kimlik ister', async () => {
   assert.equal((await t.request('POST', '/store/coin-packs/x1/purchase')).status, 401);
 });
 
-const PRODUCT = 'Block_Knock_3000';
+const PRODUCT = 'Block_Knock_coins_5k';
 /** @param {string} token @param {any} [body] @param {Record<string, string>} [headers] @param {string} [pack] */
-const buy = (token, body = { product_id: PRODUCT }, headers = {}, pack = 'coins_3000') =>
+const buy = (token, body = { product_id: PRODUCT }, headers = {}, pack = 'coins_5k') =>
   t.request('POST', `/store/coin-packs/${pack}/purchase`, { token, body, headers });
 const coinsOf = async (uid) => (await t.deps.db.one('SELECT p.coins FROM players p JOIN users u ON u.id = p.user_id WHERE u.firebase_uid = ?', [uid])).coins;
 
@@ -54,10 +54,10 @@ test('POST /store/coin-packs/:id/purchase sözleşmeye uyar (mock alanları)', a
   const r = await buy('test:a', undefined, { 'Idempotency-Key': 'k-contract' });
   assert.equal(r.status, 200);
   assertShape(r.body.data, fixture('coin_pack_purchase.json'));
-  assert.equal(r.body.data.pack_id, 'coins_3000');
-  assert.equal(r.body.data.coins_added, 3000);
+  assert.equal(r.body.data.pack_id, 'coins_5k');
+  assert.equal(r.body.data.coins_added, 5000);
   assert.equal(r.body.data.balance, await coinsOf('a'));
-  assert.equal(r.body.data.balance, 3000);
+  assert.equal(r.body.data.balance, 5000);
 });
 
 test('satın alma: yok paket 404, product uyuşmazlığı 422, fazla alan 422', async () => {
@@ -78,7 +78,7 @@ test('satın alma: coin tutarı paketten gelir; aynı Idempotency-Key çift coin
   assert.equal(r1.status, 200);
   assert.equal(r2.status, 200);
   assert.equal(r2.body.data.id, r1.body.data.id);
-  assert.equal(await coinsOf('c'), 3000);
+  assert.equal(await coinsOf('c'), 5000);
 });
 
 test('satın alma: aynı mağaza işlemi RevenueCat ile yinelense de coin bir kez verilir', async () => {
@@ -92,7 +92,7 @@ test('satın alma: aynı mağaza işlemi RevenueCat ile yinelense de coin bir ke
     const r2 = await buy('test:d');
     assert.equal(r1.status, 200);
     assert.equal(r2.body.data.id, r1.body.data.id);
-    assert.equal(r2.body.data.balance, 3000);
+    assert.equal(r2.body.data.balance, 5000);
     // işlem yoksa 409 purchase_not_found
     t.deps.revenueCat.getSubscriber = async () => ({ entitlements: {}, non_subscriptions: {} });
     const none = await buy('test:d-none');
@@ -114,7 +114,7 @@ test('satın alma: production + RevenueCat kapalı → 503 billing_unavailable',
   await t.request('POST', '/purchases/restore', { token: 'test:prod' });
   const { id } = await t.deps.db.one('SELECT id FROM users WHERE firebase_uid = ?', ['prod']);
   await assert.rejects(
-    prod.createStoreCoinPacksPurchase({ id }, { id: 'coins_3000', product_id: PRODUCT }),
+    prod.createStoreCoinPacksPurchase({ id }, { id: 'coins_5k', product_id: PRODUCT }),
     (/** @type {any} */ e) => e.status === 503 && e.message === 'billing_unavailable',
   );
   assert.equal(await coinsOf('prod'), 0);
@@ -123,7 +123,7 @@ test('satın alma: production + RevenueCat kapalı → 503 billing_unavailable',
 test('sahiplik: satın alma yalnızca kendi bakiyesini artırır (A → B etkilenmez)', async () => {
   await buy('test:owner-a', undefined, { 'Idempotency-Key': 'k-own' });
   await t.request('POST', '/purchases/restore', { token: 'test:owner-b' });
-  assert.equal(await coinsOf('owner-a'), 3000);
+  assert.equal(await coinsOf('owner-a'), 5000);
   assert.equal(await coinsOf('owner-b'), 0);
 });
 
@@ -159,5 +159,38 @@ test('restore: RevenueCat işlemlerini bir kez verir, ikincisi 0', async () => {
     assert.equal(await coinsOf('r2'), 1000);
   } finally {
     t.deps.revenueCat.enabled = false;
+  }
+});
+
+test('paket: coin + dört güç hakkı + reklamsız verilir', async () => {
+  const r = await buy('test:bundle', { product_id: 'Block_Knock_bundle_premium' }, { 'Idempotency-Key': 'k-bundle' }, 'bundle_premium');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.data.coins_added, 8000);
+  const row = await t.deps.db.one('SELECT p.coins, p.triple_shots, p.giant_shots, p.mega_shots, p.rocket_shots, p.no_ads FROM players p JOIN users u ON u.id = p.user_id WHERE u.firebase_uid = ?', ['bundle']);
+  assert.deepEqual({ ...row }, { coins: 8000, triple_shots: 8, giant_shots: 8, mega_shots: 8, rocket_shots: 8, no_ads: true });
+});
+
+test('eski paket kimliği (210) hâlâ verilir, katalogda görünmez', async () => {
+  const { consumables } = require('../src/modules/coin_shop/products');
+  assert.ok(consumables.Block_Knock_bundle_box);
+  assert.equal(await t.deps.catalog.packById('bundle_box'), null);
+});
+
+test('reklamsız paket: coin vermez, yalnız reklamları kaldırır', async () => {
+  const { consumables } = require('../src/modules/coin_shop/products');
+  const calls = [];
+  const deps = {
+    player: {
+      credit: async () => calls.push('credit'),
+      addShots: async () => calls.push('shots'),
+      setNoAds: async () => calls.push('no_ads'),
+    },
+  };
+  for (const id of ['Block_Knock_no_ads', 'block_knock_no_ads']) {
+    calls.length = 0;
+    const r = await consumables[id].grant('u1', null, deps);
+    assert.deepEqual(calls, ['no_ads']);
+    assert.equal(r.coins, 0);
+    assert.equal(r.no_ads, true);
   }
 });

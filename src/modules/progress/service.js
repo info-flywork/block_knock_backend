@@ -55,6 +55,10 @@ function createService(deps) {
         tutorial_completed: Boolean(row.tutorial_completed),
         triple_shots: row.triple_shots ?? 0,
         giant_shots: row.giant_shots ?? 0,
+        mega_shots: row.mega_shots ?? 0,
+        rocket_shots: row.rocket_shots ?? 0,
+        nickname: row.nickname ?? null,
+        avatar: row.avatar ?? null,
       },
       progress: of('level').map((r) => ({ level_id: r.a, stars: Number(r.b), best_percent: Number(r.c) })),
     };
@@ -111,15 +115,19 @@ function createService(deps) {
         const next = levels[level.index + 1] ?? null;
         const worldCompleted = res.passed && (!next || next.world_id !== level.world_id);
         let unlocked = null;
+        // Harita yok: bölümler tek sıra, sonraki dünya yıldız şartı olmadan açılır
+        // (dünya kaydı mağazadaki "dünya N'de açılır" öğeleri için tutulur).
         if (worldCompleted && next) {
           const nextWorld = worlds.find((w) => w.id === next.world_id);
-          if (nextWorld && totalStars >= nextWorld.required_stars) unlocked = nextWorld.id;
+          if (nextWorld) unlocked = nextWorld.id;
         }
         if (res.passed && level.index >= currentIndex && next
           && (next.world_id === level.world_id || unlocked === next.world_id)) {
           current = { levelId: next.id, worldId: next.world_id };
         }
         if (unlocked) await deps.player.unlockWorld(user.id, unlocked, conn);
+        // Sıralama tek sıra numarasıyla (dünyalar ardışık; w2-l1 = 201): number dünya içidir
+        if (res.passed) await repo.raiseBestLevel(user.id, level.index + 1, conn);
         await repo.updatePlayerProgress(user.id, gained, current, conn);
       });
       return null;

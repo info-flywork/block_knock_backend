@@ -227,7 +227,11 @@ CREATE TABLE `players` (
   `triple_shots` int unsigned NOT NULL DEFAULT '0',
   `giant_shots` int unsigned NOT NULL DEFAULT '0',
   `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `nickname` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `best_level` int unsigned NOT NULL DEFAULT '0',
+  `best_level_at` datetime(3) DEFAULT NULL,
   PRIMARY KEY (`user_id`),
+  KEY `ix_players_rank` (`best_level`,`total_stars`,`best_level_at`),
   CONSTRAINT `fk_players_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

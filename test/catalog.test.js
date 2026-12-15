@@ -70,10 +70,20 @@ test('GET /store/coin-packs sözleşmeye uyar; fiyat etiketi dile göre', async 
   const r = await t.request('GET', '/store/coin-packs', { token: 'test:a' });
   assert.equal(r.status, 200);
   assertShape(r.body.data, fixture('coin_packs.json'));
-  assert.deepEqual(r.body.data.items.map((p) => p.id), ['coins_1000', 'coins_3000', 'coins_8000']);
-  assert.equal(r.body.data.items[1].highlighted, true);
+  assert.deepEqual(r.body.data.items.map((p) => p.id), [
+    'offer_starter', 'bundle_mini', 'bundle_epic', 'bundle_premium', 'bundle_lux', 'bundle_legend', 'no_ads',
+    'coins_1k', 'coins_5k', 'coins_10k', 'coins_25k', 'coins_50k', 'coins_100k',
+  ]);
+  const [offer, , , premium] = r.body.data.items;
+  assert.deepEqual([offer.kind, offer.coins, offer.discount_percent, offer.no_ads, offer.lives_minutes], ['offer', 1000, 90, false, 60]);
+  assert.deepEqual(
+    [premium.kind, premium.coins, premium.triple_shots, premium.giant_shots, premium.mega_shots, premium.rocket_shots, premium.lives_minutes, premium.no_ads, premium.tag],
+    ['bundle', 8000, 8, 8, 8, 8, 720, true, 'popular'],
+  );
   const en = await t.request('GET', '/store/coin-packs', { token: 'test:a', headers: { 'Accept-Language': 'en-US,en;q=0.9' } });
-  assert.deepEqual(en.body.data.items.map((p) => p.price_label), ['$1.99', '$4.99', '$9.99']);
+  assert.deepEqual(en.body.data.items.map((p) => p.price_label), [
+    '$1.99', '$6.99', '$13.99', '$29.99', '$69.99', '$139.99', '$4.99', '$2.99', '$11.99', '$22.99', '$46.99', '$79.99', '$139.99',
+  ]);
   const de = await t.request('GET', '/store/coin-packs', { token: 'test:a', headers: { 'Accept-Language': 'de-DE,de;q=0.9' } });
   assert.match(de.body.data.items[0].price_label, /^1,99\s\$$/);
   const bad = await t.request('GET', '/store/coin-packs', { token: 'test:a', headers: { 'Accept-Language': '!!!' } });
@@ -92,9 +102,9 @@ test('servis: bölüm kataloğu, arama yardımcıları, varsayılan sahip olunan
   assert.equal((await c.levelById('w1-l9')).number, 9);
   assert.equal((await c.worldById('w2')).code, 'beach');
   assert.equal((await c.itemById('cannon_tomato')).is_world_reward, true);
-  assert.equal((await c.packByProductId('Block_Knock_3000')).id, 'coins_3000');
-  assert.equal((await c.packByProductId('block_knock_3000_coins')).id, 'coins_3000');
-  assert.equal((await c.packById('coins_8000')).coins, 8000);
+  assert.equal((await c.packByProductId('Block_Knock_coins_5k')).id, 'coins_5k');
+  assert.equal((await c.packByProductId('block_knock_coins_5k')).id, 'coins_5k');
+  assert.equal((await c.packById('coins_10k')).coins, 10000);
   assert.equal(await c.levelById('yok'), null);
   assert.deepEqual((await c.defaultOwnedItemIds()).sort(), ['ball_classic', 'ball_football', 'cannon_classic_blue', 'cannon_mint']);
   assert.equal((await c.firstWorld()).id, 'w1');

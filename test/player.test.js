@@ -202,7 +202,7 @@ test('POST /levels/:id/continue ve /lives/refill: ücret düşer, yetersizse 409
   const c0 = await post('/levels/w1-l3/continue', 'test:spender', { spend_id: 'cont-0001' });
   assert.equal(c0.status, 409);
   assert.equal(c0.body.message, 'insufficient_coins');
-  await setCoins('spender', 1500);
+  await setCoins('spender', 1900);
   const c1 = await post('/levels/w1-l3/continue', 'test:spender', { spend_id: 'cont-0001' });
   assert.equal(c1.status, 200);
   assert.equal(c1.body.data.coins, 1000);
@@ -213,18 +213,18 @@ test('POST /levels/:id/continue ve /lives/refill: ücret düşer, yetersizse 409
   assert.equal(r1.body.data.coins, 100);
   assert.equal((await post('/lives/refill', 'test:spender', { spend_id: 'refill-0002' })).status, 409);
   const led = await t.deps.db.query('SELECT delta, reason FROM coin_ledger WHERE user_id = ? ORDER BY id', [await uidOf('spender')]);
-  assert.deepEqual(led.map((r) => [r.delta, r.reason]), [[-500, 'level_continue'], [-900, 'lives_refill']]);
+  assert.deepEqual(led.map((r) => [r.delta, r.reason]), [[-900, 'level_continue'], [-900, 'lives_refill']]);
   assert.equal((await post('/levels/yok/continue', 'test:spender', { spend_id: 'cont-0002' })).status, 404);
   assert.equal((await post('/lives/refill', 'test:spender', {})).status, 422);
 });
 
-test('POST /powerups/:kind/buy: 100 altın düşer, tekrar güvenli, bilinmeyen tür 422', async () => {
+test('POST /powerups/:kind/buy: triple 700 / giant 900 altın düşer, tekrar güvenli, bilinmeyen tür 422', async () => {
   await t.request('GET', '/player', { token: 'test:power' });
-  await setCoins('power', 250);
+  await setCoins('power', 1650);
   const a = await post('/powerups/triple/buy', 'test:power', { spend_id: 'pw-000001' });
   assert.equal(a.status, 200);
-  assert.equal(a.body.data.coins, 150);
-  assert.equal((await post('/powerups/triple/buy', 'test:power', { spend_id: 'pw-000001' })).body.data.coins, 150);
+  assert.equal(a.body.data.coins, 950);
+  assert.equal((await post('/powerups/triple/buy', 'test:power', { spend_id: 'pw-000001' })).body.data.coins, 950);
   assert.equal((await post('/powerups/giant/buy', 'test:power', { spend_id: 'pw-000002' })).body.data.coins, 50);
   const no = await post('/powerups/giant/buy', 'test:power', { spend_id: 'pw-000003' });
   assert.equal(no.status, 409);
@@ -238,4 +238,28 @@ test('POST /powerups/:kind/buy: 100 altın düşer, tekrar güvenli, bilinmeyen 
   p = (await t.request('GET', '/player', { token: 'test:power' })).body.data;
   assert.equal(p.triple_shots, 0);
   assert.equal(p.giant_shots, 1);
+});
+
+test('POST /powerups/mega|rocket: dev top 1200, roket 1500; ayrı sayaçlar, kullanım düşer', async () => {
+  await t.request('GET', '/player', { token: 'test:power2' });
+  await setCoins('power2', 3000);
+  assert.equal((await post('/powerups/mega/buy', 'test:power2', { spend_id: 'pm-000001' })).body.data.coins, 1800);
+  assert.equal((await post('/powerups/rocket/buy', 'test:power2', { spend_id: 'pr-000001' })).body.data.coins, 300);
+  assert.equal((await post('/powerups/rocket/buy', 'test:power2', { spend_id: 'pr-000002' })).status, 409);
+  let p = (await t.request('GET', '/player', { token: 'test:power2' })).body.data;
+  assert.deepEqual([p.triple_shots, p.giant_shots, p.mega_shots, p.rocket_shots], [0, 0, 1, 1]);
+  assert.equal((await post('/powerups/rocket/use', 'test:power2', { use_id: 'use-r00001' })).status, 200);
+  await post('/powerups/rocket/use', 'test:power2', { use_id: 'use-r00001' });
+  p = (await t.request('GET', '/player', { token: 'test:power2' })).body.data;
+  assert.deepEqual([p.mega_shots, p.rocket_shots], [1, 0]);
+});
+
+test('POST /lives/buy-one: tek can 300 altın, tekrar güvenli, yetersizse 409', async () => {
+  await t.request('GET', '/player', { token: 'test:life1' });
+  await setCoins('life1', 400);
+  const a = await post('/lives/buy-one', 'test:life1', { spend_id: 'life-0001' });
+  assert.equal(a.status, 200);
+  assert.equal(a.body.data.coins, 100);
+  assert.equal((await post('/lives/buy-one', 'test:life1', { spend_id: 'life-0001' })).body.data.coins, 100);
+  assert.equal((await post('/lives/buy-one', 'test:life1', { spend_id: 'life-0002' })).status, 409);
 });
