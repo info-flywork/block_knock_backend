@@ -126,7 +126,7 @@ module.exports = defineModule('player', '', [
   {
     method: 'post',
     path: '/player/summit/claim',
-    summary: 'Şeker Zirvesi ödülü (5000 altın): son ödülden beri ≥9 geçilen bölüm, 24 saatte en fazla 2; claim_id tekrarı çift ödül vermez.',
+    summary: 'Şeker Zirvesi payı (5000 / zirvedekiler; 50–5000 arası): son 24 saatte ≥9 geçilen bölüm, 24 saatte en fazla 1; claim_id tekrarı çift ödül vermez.',
     auth: 'required',
     rateLimit: { windowMs: 60000, max: 10 },
     request: { body: SummitClaimBody },

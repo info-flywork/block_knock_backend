@@ -17,7 +17,10 @@ const win = (uid) => t.request('POST', '/levels/w1-l1/complete', {
   token: `test:${uid}`,
   body: { attempt_id: randomUUID(), percent: 100, balls_left: 3, combo_count: 0, tnt_count: 0, gold_count: 0, cleared: true },
 });
-const claim = (uid, claimId) => t.request('POST', '/player/summit/claim', { token: `test:${uid}`, body: { claim_id: claimId } });
+const claim = (uid, claimId, amount) => t.request('POST', '/player/summit/claim', {
+  token: `test:${uid}`,
+  body: amount === undefined ? { claim_id: claimId } : { claim_id: claimId, amount },
+});
 
 test('POST /player/summit/claim kimlik ister', async () => {
   assert.equal((await t.request('POST', '/player/summit/claim', { body: { claim_id: 'summit-1' } })).status, 401);
@@ -41,15 +44,29 @@ test('zirve ödülü: 9 geçişten önce reddedilir, sonra 5000 altın bakiyeye 
   assert.equal(again.status, 200);
   assert.equal(again.body.data.coins, afterWins + 5000);
 
-  // yeni pencere: son ödülden beri yeniden 9 geçiş gerekir
+  // yeni tur aynı 24 saatte: reddedilir
   assert.equal((await claim('s1', 'summit-200')).status, 409);
 });
 
-test('zirve ödülü 24 saatte en fazla 2 kez', async () => {
-  for (const id of ['summit-a1', 'summit-a2']) {
-    for (let i = 0; i < 9; i++) await win('s2');
-    assert.equal((await claim('s2', id)).status, 200);
-  }
+test('zirve ödülü 24 saatte en fazla 1 kez', async () => {
   for (let i = 0; i < 9; i++) await win('s2');
-  assert.equal((await claim('s2', 'summit-a3')).status, 409);
+  assert.equal((await claim('s2', 'summit-a1', 500)).status, 200);
+  for (let i = 0; i < 9; i++) await win('s2');
+  assert.equal((await claim('s2', 'summit-a2', 500)).status, 409);
+});
+
+test('zirve payı: bölüşülen miktar işlenir, 50..5000 aralığına sıkıştırılır', async () => {
+  for (const [uid, amount, expected] of [['s3', 500, 500], ['s4', 10, 50], ['s5', 99999, 5000]]) {
+    for (let i = 0; i < 9; i++) await win(uid);
+    const before = (await player(uid)).coins;
+    const r = await claim(uid, `summit-${uid}`, amount);
+    assert.equal(r.status, 200);
+    assert.equal(r.body.data.coins, before + expected);
+  }
+});
+
+test('zirve payı: geçersiz miktar 422', async () => {
+  for (const amount of [0, -5, 1.5, '500']) {
+    assert.equal((await claim('s6', 'summit-bad', amount)).status, 422);
+  }
 });

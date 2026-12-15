@@ -3,9 +3,10 @@
 const { createPlayerRepository } = require('./repository');
 const { conflict, notFound } = require('../../core/errors');
 
-/** Şeker Zirvesi (uygulamadaki SummitRepository ile aynı) */
+/** Şeker Zirvesi (uygulamadaki SummitRepository / SummitRace ile aynı) */
 const SUMMIT_STEPS = 9;
-const SUMMIT_REWARD = 5000;
+const SUMMIT_REWARD = 5000; // zirvedekiler arasında bölüşülen toplam
+const SUMMIT_MIN_SHARE = 50;
 
 /**
  * Oyuncu kaydı (cihaz kullanıcısı başına bir), cüzdan (sunucuda yetkili coin + para defteri), sahip olunan / kuşanılan öğeler, açılan dünyalar, görülen blok türleri, eğitim bayrağı. Coin değiştiren her işlem bu servisin kilitli yardımcılarından geçer. — iş kuralları (design.json behavior). register.js `deps.player` olarak kaydeder.
@@ -229,23 +230,25 @@ function createService(deps) {
     },
 
     /**
-     * POST /player/summit/claim — Şeker Zirvesi ödülü bakiyeye işlenir.
-     * Sunucu art arda kazanmayı göremez; sınır: son ödülden (en fazla 24 saat
-     * geriye) beri en az SUMMIT_STEPS geçilen bölüm ve 24 saatte en fazla 2 ödül.
+     * POST /player/summit/claim — Şeker Zirvesi payı bakiyeye işlenir.
+     * Yarış (100 kişi, botlar) cihazda; pay = 5000 / zirvedeki kişi, istemci
+     * gönderir, sunucu SUMMIT_MIN_SHARE..SUMMIT_REWARD aralığına sıkıştırır.
+     * Sınır: son 24 saatte en az SUMMIT_STEPS geçilen bölüm ve 24 saatte en
+     * fazla 1 ödül. Aynı claim_id tekrarı çift ödül vermez.
      */
     async createSummitClaim(user, input) {
+      const amount = Math.min(SUMMIT_REWARD, Math.max(SUMMIT_MIN_SHARE, input.amount ?? SUMMIT_REWARD));
       return deps.db.tx(async (conn) => {
         const row = await lockPlayer(user.id, conn);
         if (await repo.hasSummitClaim(user.id, input.claim_id, conn)) return { coins: row.coins };
         const recent = await repo.recentSummitClaims(user.id, conn);
-        if (recent.length >= 2) throw conflict('summit_limit', 'CONFLICT');
+        if (recent.length >= 1) throw conflict('summit_limit', 'CONFLICT');
         const dayAgo = new Date(Date.now() - 24 * 3600 * 1000);
-        const since = recent.length ? new Date(recent[0].created_at) : dayAgo;
-        if (await repo.passedAttemptsSince(user.id, since, conn) < SUMMIT_STEPS) {
+        if (await repo.passedAttemptsSince(user.id, dayAgo, conn) < SUMMIT_STEPS) {
           throw conflict('summit_not_reached', 'CONFLICT');
         }
         await repo.insertSummitClaim(user.id, input.claim_id, conn);
-        return { coins: await move(user.id, SUMMIT_REWARD, 'summit_reward', input.claim_id, conn) };
+        return { coins: await move(user.id, amount, 'summit_reward', input.claim_id, conn) };
       });
     },
 

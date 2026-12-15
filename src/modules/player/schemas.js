@@ -92,8 +92,12 @@ const SpendResponse = z.object({ coins: z.number().int().min(0) });
 const PowerupUseBody = z.object({ use_id: z.string().min(8).max(64) }).strict();
 const CreatePowerupBuyParams = z.object({ kind: z.enum(['triple', 'giant', 'mega', 'rocket']) }).strict();
 const CreateLevelContinueParams = z.object({ id: z.string().min(1).max(64) });
-// POST /player/summit/claim — Şeker Zirvesi ödülü; claim_id = etkinlik penceresi
-const SummitClaimBody = z.object({ claim_id: z.string().min(8).max(64) }).strict();
+// POST /player/summit/claim — Şeker Zirvesi ödülü; claim_id = yarış turu,
+// amount = zirvedekiler arasında bölüşülen pay (yoksa eski istemci: 5000)
+const SummitClaimBody = z.object({
+  claim_id: z.string().min(8).max(64),
+  amount: z.number().int().min(1).max(1000000).optional(),
+}).strict();
 const SummitClaimResponse = z.object({ coins: z.number().int().min(0) });
 
 module.exports = { SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, PowerupUseBody, CreatePowerupBuyParams, SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };
