@@ -100,4 +100,24 @@ const SummitClaimBody = z.object({
 }).strict();
 const SummitClaimResponse = z.object({ coins: z.number().int().min(0) });
 
-module.exports = { SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, PowerupUseBody, CreatePowerupBuyParams, SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };
+const DailyChestClaimBody = z.object({
+  claim_id: z.string().min(8).max(64),
+  coins: z.number().int().min(0).max(1000000).optional(),
+  giant: z.number().int().min(0).max(100).optional(),
+  rocket: z.number().int().min(0).max(100).optional(),
+}).strict();
+const DailyChestClaimResponse = z.object({ coins: z.number().int().min(0) });
+
+// POST /player/lucky-box/claim — Şanslı Kutu: tek ödül (altın / bomba / roket)
+const LuckyBoxClaimBody = DailyChestClaimBody;
+const LuckyBoxClaimResponse = DailyChestClaimResponse;
+
+// POST /player/candy-race/claim — Şeker Koşusu ödülü; claim_id = yarış turu,
+// rank = bitiş sırası (yalnız ilk 3 ödül alır)
+const CandyRaceClaimBody = z.object({
+  claim_id: z.string().min(8).max(64),
+  rank: z.number().int().min(1).max(3),
+}).strict();
+const CandyRaceClaimResponse = z.object({ coins: z.number().int().min(0) });
+
+module.exports = { LuckyBoxClaimBody, LuckyBoxClaimResponse, CandyRaceClaimBody, CandyRaceClaimResponse, DailyChestClaimBody, DailyChestClaimResponse, SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, PowerupUseBody, CreatePowerupBuyParams, SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };

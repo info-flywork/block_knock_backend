@@ -142,6 +142,60 @@ function createPlayerRepository(db) {
     insertSummitClaim(userId, claimId, conn) {
       return db.run('INSERT INTO summit_claims (user_id, claim_id) VALUES (?, ?)', [userId, claimId], conn);
     },
+    /** Günlük Sandık: bu sandık (claim_id) zaten açıldı mı */
+    async hasDailyChestClaim(userId, claimId, conn) {
+      const rows = await db.query('SELECT 1 FROM daily_chest_claims WHERE user_id = ? AND claim_id = ? LIMIT 1',
+        [userId, claimId], conn);
+      return rows.length > 0;
+    },
+    /** Son [hours] saatte açılan günlük sandık sayısı */
+    async recentDailyChestClaims(userId, hours, conn) {
+      const r = await db.one(
+        `SELECT COUNT(*) AS n FROM daily_chest_claims
+         WHERE user_id = ? AND created_at > NOW(3) - INTERVAL ? HOUR`,
+        [userId, hours], conn);
+      return Number(r?.n ?? 0);
+    },
+    insertDailyChestClaim(userId, claimId, r, conn) {
+      return db.run('INSERT INTO daily_chest_claims (user_id, claim_id, coins, giant, rocket) VALUES (?, ?, ?, ?, ?)',
+        [userId, claimId, r.coins, r.giant, r.rocket], conn);
+    },
+    /** Şanslı Kutu: bu kutu (claim_id) zaten açıldı mı */
+    async hasLuckyBoxClaim(userId, claimId, conn) {
+      const rows = await db.query('SELECT 1 FROM lucky_box_claims WHERE user_id = ? AND claim_id = ? LIMIT 1',
+        [userId, claimId], conn);
+      return rows.length > 0;
+    },
+    /** Son [hours] saatte açılan Şanslı Kutu sayısı */
+    async recentLuckyBoxClaims(userId, hours, conn) {
+      const r = await db.one(
+        `SELECT COUNT(*) AS n FROM lucky_box_claims
+         WHERE user_id = ? AND created_at > NOW(3) - INTERVAL ? HOUR`,
+        [userId, hours], conn);
+      return Number(r?.n ?? 0);
+    },
+    insertLuckyBoxClaim(userId, claimId, r, conn) {
+      return db.run('INSERT INTO lucky_box_claims (user_id, claim_id, coins, giant, rocket) VALUES (?, ?, ?, ?, ?)',
+        [userId, claimId, r.coins, r.giant, r.rocket], conn);
+    },
+    /** Şeker Koşusu: bu turun (claim_id) ödülü zaten alındı mı */
+    async hasCandyRaceClaim(userId, claimId, conn) {
+      const rows = await db.query('SELECT 1 FROM candy_race_claims WHERE user_id = ? AND claim_id = ? LIMIT 1',
+        [userId, claimId], conn);
+      return rows.length > 0;
+    },
+    /** Son [hours] saatte alınan Şeker Koşusu ödülü sayısı */
+    async recentCandyRaceClaims(userId, hours, conn) {
+      const r = await db.one(
+        `SELECT COUNT(*) AS n FROM candy_race_claims
+         WHERE user_id = ? AND created_at > NOW(3) - INTERVAL ? HOUR`,
+        [userId, hours], conn);
+      return Number(r?.n ?? 0);
+    },
+    insertCandyRaceClaim(userId, claimId, rank, coins, conn) {
+      return db.run('INSERT INTO candy_race_claims (user_id, claim_id, `rank`, coins) VALUES (?, ?, ?, ?)',
+        [userId, claimId, rank, coins], conn);
+    },
     /** [since] sonrasında geçilen bölüm denemeleri (zirve basamakları) */
     async passedAttemptsSince(userId, since, conn) {
       const r = await db.one('SELECT COUNT(*) AS n FROM level_attempts WHERE user_id = ? AND passed = 1 AND created_at > ?',

@@ -7,6 +7,18 @@ const { conflict, notFound } = require('../../core/errors');
 const SUMMIT_STEPS = 9;
 const SUMMIT_REWARD = 5000; // zirvedekiler arasında bölüşülen toplam
 const SUMMIT_MIN_SHARE = 50;
+// Günlük Sandık üst sınırları (uygulamanın daily_chest_repository.dart ile aynı)
+const CHEST_MAX = { coins: 500, giant: 2, rocket: 1 };
+// Saat farkı ve kuyruk gecikmesi payı: 24 yerine 23 saat
+const CHEST_COOLDOWN_HOURS = 23;
+// Şanslı Kutu üst sınırları (uygulamanın lucky_box_repository.dart ile aynı)
+const LUCKY_MAX = { coins: 500, giant: 1, rocket: 1 };
+const LUCKY_COOLDOWN_HOURS = 23;
+// Şeker Koşusu (uygulamadaki candy_race_repository.dart ile aynı): sıra → altın
+const RACE_PRIZES = { 1: 3000, 2: 1500, 3: 500 };
+const RACE_COOLDOWN_HOURS = 20;
+// İlk 3'e girmek için en az bu kadar bölüm geçilmiş olmalı (son 72 saatte)
+const RACE_MIN_PASSED = 8;
 
 /**
  * Oyuncu kaydı (cihaz kullanıcısı başına bir), cüzdan (sunucuda yetkili coin + para defteri), sahip olunan / kuşanılan öğeler, açılan dünyalar, görülen blok türleri, eğitim bayrağı. Coin değiştiren her işlem bu servisin kilitli yardımcılarından geçer. — iş kuralları (design.json behavior). register.js `deps.player` olarak kaydeder.
@@ -249,6 +261,85 @@ function createService(deps) {
         }
         await repo.insertSummitClaim(user.id, input.claim_id, conn);
         return { coins: await move(user.id, amount, 'summit_reward', input.claim_id, conn) };
+      });
+    },
+
+    /**
+     * POST /player/daily-chest/claim — Günlük Sandık ödülü. Ödül istemcide
+     * çekilir (çevrimdışı da açılsın); sunucu CHEST_MAX'a sıkıştırır, altını
+     * bakiyeye, bomba (giant) / roket haklarını oyuncuya işler. Sınır: son
+     * CHEST_COOLDOWN_HOURS saatte en fazla 1 sandık. Aynı claim_id tekrarı
+     * çift ödül vermez.
+     */
+    async createDailyChestClaim(user, input) {
+      const clamp = (v, max) => Math.min(max, Math.max(0, v ?? 0));
+      const r = {
+        coins: clamp(input.coins, CHEST_MAX.coins),
+        giant: clamp(input.giant, CHEST_MAX.giant),
+        rocket: clamp(input.rocket, CHEST_MAX.rocket),
+      };
+      return deps.db.tx(async (conn) => {
+        const row = await lockPlayer(user.id, conn);
+        if (await repo.hasDailyChestClaim(user.id, input.claim_id, conn)) return { coins: row.coins };
+        if (await repo.recentDailyChestClaims(user.id, CHEST_COOLDOWN_HOURS, conn) > 0) {
+          throw conflict('daily_chest_limit', 'CONFLICT');
+        }
+        await repo.insertDailyChestClaim(user.id, input.claim_id, r, conn);
+        if (r.giant) await repo.addShots(user.id, 'giant', r.giant, conn);
+        if (r.rocket) await repo.addShots(user.id, 'rocket', r.rocket, conn);
+        const coins = r.coins ? await move(user.id, r.coins, 'daily_chest', input.claim_id, conn) : row.coins;
+        return { coins };
+      });
+    },
+
+    /**
+     * POST /player/lucky-box/claim — Şanslı Kutu ödülü (tek ödül). Ödül
+     * istemcide çekilir; sunucu LUCKY_MAX'a sıkıştırır. Sınır: son
+     * LUCKY_COOLDOWN_HOURS saatte en fazla 1 kutu. Aynı claim_id tekrarı çift
+     * ödül vermez.
+     */
+    async createLuckyBoxClaim(user, input) {
+      const clamp = (v, max) => Math.min(max, Math.max(0, v ?? 0));
+      const r = {
+        coins: clamp(input.coins, LUCKY_MAX.coins),
+        giant: clamp(input.giant, LUCKY_MAX.giant),
+        rocket: clamp(input.rocket, LUCKY_MAX.rocket),
+      };
+      return deps.db.tx(async (conn) => {
+        const row = await lockPlayer(user.id, conn);
+        if (await repo.hasLuckyBoxClaim(user.id, input.claim_id, conn)) return { coins: row.coins };
+        if (await repo.recentLuckyBoxClaims(user.id, LUCKY_COOLDOWN_HOURS, conn) > 0) {
+          throw conflict('lucky_box_limit', 'CONFLICT');
+        }
+        await repo.insertLuckyBoxClaim(user.id, input.claim_id, r, conn);
+        if (r.giant) await repo.addShots(user.id, 'giant', r.giant, conn);
+        if (r.rocket) await repo.addShots(user.id, 'rocket', r.rocket, conn);
+        const coins = r.coins ? await move(user.id, r.coins, 'lucky_box', input.claim_id, conn) : row.coins;
+        return { coins };
+      });
+    },
+
+    /**
+     * POST /player/candy-race/claim — Şeker Koşusu ödülü. Yarış (oyuncu +
+     * botlar) cihazda; istemci bitiş sırasını gönderir, altın RACE_PRIZES
+     * tablosundan gelir. Sınır: son 72 saatte en az RACE_MIN_PASSED geçilen
+     * bölüm ve RACE_COOLDOWN_HOURS saatte en fazla 1 ödül. Aynı claim_id
+     * tekrarı çift ödül vermez.
+     */
+    async createCandyRaceClaim(user, input) {
+      const coins = RACE_PRIZES[input.rank];
+      return deps.db.tx(async (conn) => {
+        const row = await lockPlayer(user.id, conn);
+        if (await repo.hasCandyRaceClaim(user.id, input.claim_id, conn)) return { coins: row.coins };
+        if (await repo.recentCandyRaceClaims(user.id, RACE_COOLDOWN_HOURS, conn) > 0) {
+          throw conflict('candy_race_limit', 'CONFLICT');
+        }
+        const since = new Date(Date.now() - 72 * 3600 * 1000);
+        if (await repo.passedAttemptsSince(user.id, since, conn) < RACE_MIN_PASSED) {
+          throw conflict('candy_race_not_reached', 'CONFLICT');
+        }
+        await repo.insertCandyRaceClaim(user.id, input.claim_id, input.rank, coins, conn);
+        return { coins: await move(user.id, coins, 'candy_race', input.claim_id, conn) };
       });
     },
 

@@ -1,7 +1,7 @@
 'use strict';
 
 const { defineModule } = require('../../core/route');
-const { SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams, CreatePowerupBuyParams, PowerupUseBody } = require('./schemas');
+const { LuckyBoxClaimBody, LuckyBoxClaimResponse, CandyRaceClaimBody, CandyRaceClaimResponse, DailyChestClaimBody, DailyChestClaimResponse, SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams, CreatePowerupBuyParams, PowerupUseBody } = require('./schemas');
 
 // Yollar Flutter'ın çağırdığıyla BİREBİR (sözleşme). Handler yalnızca servisi çağırır.
 module.exports = defineModule('player', '', [
@@ -132,6 +132,36 @@ module.exports = defineModule('player', '', [
     request: { body: SummitClaimBody },
     response: SummitClaimResponse,
     handler: ({ user, body, deps }) => deps.player.createSummitClaim(user, body),
+  },
+  {
+    method: 'post',
+    path: '/player/daily-chest/claim',
+    summary: 'Günlük Sandık: altın (≤500), bomba (≤2) ve roket (≤1) hakkı; 23 saatte en fazla 1; claim_id tekrarı çift ödül vermez.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 10 },
+    request: { body: DailyChestClaimBody },
+    response: DailyChestClaimResponse,
+    handler: ({ user, body, deps }) => deps.player.createDailyChestClaim(user, body),
+  },
+  {
+    method: 'post',
+    path: '/player/lucky-box/claim',
+    summary: 'Şanslı Kutu: tek ödül — altın (≤500), bomba (≤1) ya da roket (≤1); 23 saatte en fazla 1; claim_id tekrarı çift ödül vermez.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 10 },
+    request: { body: LuckyBoxClaimBody },
+    response: LuckyBoxClaimResponse,
+    handler: ({ user, body, deps }) => deps.player.createLuckyBoxClaim(user, body),
+  },
+  {
+    method: 'post',
+    path: '/player/candy-race/claim',
+    summary: 'Şeker Koşusu ödülü: 1. sıra 3000, 2. 1500, 3. 500 altın; son 72 saatte ≥8 geçilen bölüm, 20 saatte en fazla 1; claim_id tekrarı çift ödül vermez.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 10 },
+    request: { body: CandyRaceClaimBody },
+    response: CandyRaceClaimResponse,
+    handler: ({ user, body, deps }) => deps.player.createCandyRaceClaim(user, body),
   },
   {
     method: 'get',
