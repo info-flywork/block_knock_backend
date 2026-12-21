@@ -3784,7 +3784,7 @@
         "tags": [
           "player"
         ],
-        "summary": "Sıralamada görünen oyuncu adı (2–16 karakter).",
+        "summary": "Sıralamada görünen oyuncu adı (2–16 karakter, benzersiz; büyük/küçük harf fark etmez). Ad başka oyuncudaysa 409 NICKNAME_TAKEN.",
         "operationId": "post_player_nickname",
         "security": [
           {

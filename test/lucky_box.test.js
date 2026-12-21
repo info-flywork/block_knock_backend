@@ -18,7 +18,7 @@ test('POST /player/lucky-box/claim kimlik ister', async () => {
   assert.equal((await t.request('POST', '/player/lucky-box/claim', { body: { claim_id: 'lucky-0001' } })).status, 401);
 });
 
-test('şanslı kutu: altın ve haklar işlenir; aynı claim_id tekrarı çift vermez; 23 saatte ikinci sandık reddedilir', async () => {
+test('şanslı kutu: altın ve haklar işlenir; aynı claim_id tekrarı çift vermez; 47 saatte ikinci sandık reddedilir', async () => {
   const p0 = await player('lb1');
   const r = await claim('lb1', { claim_id: 'lucky-2026-12-15', coins: 300, giant: 1, rocket: 1 });
   assert.equal(r.status, 200);

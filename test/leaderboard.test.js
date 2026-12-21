@@ -36,6 +36,20 @@ test('ad doğrulama (422) ve kayıt', async () => {
   assert.equal((await player('v')).nickname, 'Kedi Şef_1');
 });
 
+test('ad benzersiz: başkasındaki ad 409, büyük/küçük harf fark etmez', async () => {
+  assert.equal((await nick('u1', 'Şeker Usta')).status, 200);
+  const taken = await nick('u2', 'Şeker Usta');
+  assert.equal(taken.status, 409);
+  assert.equal(taken.body.code, 'NICKNAME_TAKEN');
+  assert.equal((await nick('u2', 'şeker usta')).status, 409);
+  assert.equal((await player('u2')).nickname, null);
+  // kendi adını yeniden kaydetmek sorun değil
+  assert.equal((await nick('u1', 'Şeker Usta')).status, 200);
+  // ad bırakılınca başkası alabilir
+  assert.equal((await nick('u1', 'Yeni Ad')).status, 200);
+  assert.equal((await nick('u2', 'Şeker Usta')).status, 200);
+});
+
 test('sıra: en yüksek bölüm, eşitlikte yıldız; adı olmayan listede yok', async () => {
   await setBest('l1', 30, 50); await nick('l1', 'Bir');
   await setBest('l2', 40, 10); await nick('l2', 'İki');

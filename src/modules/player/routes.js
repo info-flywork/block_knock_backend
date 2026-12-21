@@ -106,7 +106,7 @@ module.exports = defineModule('player', '', [
   {
     method: 'post',
     path: '/player/nickname',
-    summary: 'Sıralamada görünen oyuncu adı (2–16 karakter).',
+    summary: 'Sıralamada görünen oyuncu adı (2–16 karakter, benzersiz; büyük/küçük harf fark etmez). Ad başka oyuncudaysa 409 NICKNAME_TAKEN.',
     auth: 'required',
     rateLimit: { windowMs: 60000, max: 10 },
     request: { body: UpdateNicknameBody },

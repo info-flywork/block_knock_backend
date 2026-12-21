@@ -2,6 +2,7 @@
 
 const { createPlayerRepository } = require('./repository');
 const { conflict, notFound } = require('../../core/errors');
+const { isDuplicate } = require('../../config/db');
 
 /** Şeker Zirvesi (uygulamadaki SummitRepository / SummitRace ile aynı) */
 const SUMMIT_STEPS = 9;
@@ -13,7 +14,7 @@ const CHEST_MAX = { coins: 500, giant: 2, rocket: 1 };
 const CHEST_COOLDOWN_HOURS = 23;
 // Şanslı Kutu üst sınırları (uygulamanın lucky_box_repository.dart ile aynı)
 const LUCKY_MAX = { coins: 500, giant: 1, rocket: 1 };
-const LUCKY_COOLDOWN_HOURS = 23;
+const LUCKY_COOLDOWN_HOURS = 47; // istemci: 3 günde bir (en az 48 saat)
 // Şeker Koşusu (uygulamadaki candy_race_repository.dart ile aynı): sıra → altın
 const RACE_PRIZES = { 1: 3000, 2: 1500, 3: 500 };
 const RACE_COOLDOWN_HOURS = 20;
@@ -140,7 +141,13 @@ function createService(deps) {
     /** POST /player/nickname — sıralamada görünen ad */
     async updateNickname(user, input) {
       await ensurePlayer(user.id);
-      await repo.setNickname(user.id, input.nickname);
+      try {
+        await repo.setNickname(user.id, input.nickname);
+      } catch (err) {
+        // uq_players_nickname: ad başka oyuncuda (büyük/küçük harf fark etmez)
+        if (isDuplicate(err)) throw conflict('nickname_taken', 'NICKNAME_TAKEN');
+        throw err;
+      }
       return { nickname: input.nickname };
     },
 
