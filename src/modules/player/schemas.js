@@ -24,6 +24,7 @@ const GetPlayerResponse = z.object({
   rocket_shots: z.number().int().min(0),
   nickname: z.string().nullable(),
   avatar: z.string().nullable(),
+  no_ads: z.boolean(),
 });
 
 // POST /player/nickname — harf, rakam, boşluk, _ . - (2–16 karakter)
@@ -108,6 +109,10 @@ const DailyChestClaimBody = z.object({
 }).strict();
 const DailyChestClaimResponse = z.object({ coins: z.number().int().min(0) });
 
+// POST /player/ad-reward/claim — ödüllü reklam altını (miktar sunucuda)
+const AdRewardClaimBody = z.object({ claim_id: z.string().min(8).max(64) }).strict();
+const AdRewardClaimResponse = z.object({ coins: z.number().int().min(0) });
+
 // POST /player/lucky-box/claim — Şanslı Kutu: tek ödül (altın / bomba / roket)
 const LuckyBoxClaimBody = DailyChestClaimBody;
 const LuckyBoxClaimResponse = DailyChestClaimResponse;
@@ -120,4 +125,4 @@ const CandyRaceClaimBody = z.object({
 }).strict();
 const CandyRaceClaimResponse = z.object({ coins: z.number().int().min(0) });
 
-module.exports = { LuckyBoxClaimBody, LuckyBoxClaimResponse, CandyRaceClaimBody, CandyRaceClaimResponse, DailyChestClaimBody, DailyChestClaimResponse, SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, PowerupUseBody, CreatePowerupBuyParams, SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };
+module.exports = { AdRewardClaimBody, AdRewardClaimResponse, LuckyBoxClaimBody, LuckyBoxClaimResponse, CandyRaceClaimBody, CandyRaceClaimResponse, DailyChestClaimBody, DailyChestClaimResponse, SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, PowerupUseBody, CreatePowerupBuyParams, SpendBody, SpendResponse, CreateLevelContinueParams, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse };

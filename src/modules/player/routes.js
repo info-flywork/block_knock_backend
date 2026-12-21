@@ -1,7 +1,7 @@
 'use strict';
 
 const { defineModule } = require('../../core/route');
-const { LuckyBoxClaimBody, LuckyBoxClaimResponse, CandyRaceClaimBody, CandyRaceClaimResponse, DailyChestClaimBody, DailyChestClaimResponse, SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams, CreatePowerupBuyParams, PowerupUseBody } = require('./schemas');
+const { AdRewardClaimBody, AdRewardClaimResponse, LuckyBoxClaimBody, LuckyBoxClaimResponse, CandyRaceClaimBody, CandyRaceClaimResponse, DailyChestClaimBody, DailyChestClaimResponse, SummitClaimBody, SummitClaimResponse, UpdateNicknameBody, UpdateNicknameResponse, UpdateAvatarBody, UpdateAvatarResponse, GetLeaderboardResponse, GetPlayerResponse, CreatePlayerTutorialCompleteBody, CreatePlayerTutorialCompleteResponse, CreatePlayerSeenBlocksBody, CreatePlayerSeenBlocksResponse, CreateStoreItemsPurchaseParams, CreateStoreItemsPurchaseBody, CreateStoreItemsPurchaseResponse, CreateStoreItemsEquipParams, CreateStoreItemsEquipBody, CreateStoreItemsEquipResponse, SpendBody, SpendResponse, CreateLevelContinueParams, CreatePowerupBuyParams, PowerupUseBody } = require('./schemas');
 
 // Yollar Flutter'ın çağırdığıyla BİREBİR (sözleşme). Handler yalnızca servisi çağırır.
 module.exports = defineModule('player', '', [
@@ -142,6 +142,16 @@ module.exports = defineModule('player', '', [
     request: { body: DailyChestClaimBody },
     response: DailyChestClaimResponse,
     handler: ({ user, body, deps }) => deps.player.createDailyChestClaim(user, body),
+  },
+  {
+    method: 'post',
+    path: '/player/ad-reward/claim',
+    summary: 'Ödüllü reklam (mağaza): +100 altın; 24 saatte en çok 5, aşılırsa 409 AD_REWARD_LIMIT; claim_id tekrarı çift ödül vermez.',
+    auth: 'required',
+    rateLimit: { windowMs: 60000, max: 10 },
+    request: { body: AdRewardClaimBody },
+    response: AdRewardClaimResponse,
+    handler: ({ user, body, deps }) => deps.player.createAdRewardClaim(user, body),
   },
   {
     method: 'post',

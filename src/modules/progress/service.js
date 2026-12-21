@@ -59,6 +59,7 @@ function createService(deps) {
         rocket_shots: row.rocket_shots ?? 0,
         nickname: row.nickname ?? null,
         avatar: row.avatar ?? null,
+        no_ads: Boolean(row.no_ads),
       },
       progress: of('level').map((r) => ({ level_id: r.a, stars: Number(r.b), best_percent: Number(r.c) })),
     };

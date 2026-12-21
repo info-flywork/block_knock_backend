@@ -15,6 +15,9 @@ const CHEST_COOLDOWN_HOURS = 23;
 // Şanslı Kutu üst sınırları (uygulamanın lucky_box_repository.dart ile aynı)
 const LUCKY_MAX = { coins: 500, giant: 1, rocket: 1 };
 const LUCKY_COOLDOWN_HOURS = 47; // istemci: 3 günde bir (en az 48 saat)
+// Ödüllü reklam: mağazada reklam başına altın; 24 saatte en çok AD_DAILY_MAX
+const AD_COINS = 100;
+const AD_DAILY_MAX = 5;
 // Şeker Koşusu (uygulamadaki candy_race_repository.dart ile aynı): sıra → altın
 const RACE_PRIZES = { 1: 3000, 2: 1500, 3: 500 };
 const RACE_COOLDOWN_HOURS = 20;
@@ -106,6 +109,7 @@ function createService(deps) {
       rocket_shots: p.rocket_shots ?? 0,
       nickname: p.nickname ?? null,
       avatar: p.avatar ?? null,
+      no_ads: Boolean(p.no_ads),
     };
   }
 
@@ -295,6 +299,24 @@ function createService(deps) {
         if (r.giant) await repo.addShots(user.id, 'giant', r.giant, conn);
         if (r.rocket) await repo.addShots(user.id, 'rocket', r.rocket, conn);
         const coins = r.coins ? await move(user.id, r.coins, 'daily_chest', input.claim_id, conn) : row.coins;
+        return { coins };
+      });
+    },
+
+    /**
+     * POST /player/ad-reward/claim — mağazada ödüllü reklam: AD_COINS altın.
+     * Reklam istemcide izlenir; sınır: 24 saatte en çok AD_DAILY_MAX. Aynı
+     * claim_id tekrarı çift ödül vermez.
+     */
+    async createAdRewardClaim(user, input) {
+      return deps.db.tx(async (conn) => {
+        const row = await lockPlayer(user.id, conn);
+        if (await repo.hasAdRewardClaim(user.id, input.claim_id, conn)) return { coins: row.coins };
+        if (await repo.recentAdRewardClaims(user.id, 24, conn) >= AD_DAILY_MAX) {
+          throw conflict('ad_reward_limit', 'AD_REWARD_LIMIT');
+        }
+        await repo.insertAdRewardClaim(user.id, input.claim_id, AD_COINS, conn);
+        const coins = await move(user.id, AD_COINS, 'ad_reward', input.claim_id, conn);
         return { coins };
       });
     },

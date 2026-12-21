@@ -2599,6 +2599,9 @@
                         "avatar": {
                           "nullable": true,
                           "type": "string"
+                        },
+                        "no_ads": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -2619,7 +2622,8 @@
                         "mega_shots",
                         "rocket_shots",
                         "nickname",
-                        "avatar"
+                        "avatar",
+                        "no_ads"
                       ],
                       "additionalProperties": false
                     }
@@ -4299,6 +4303,130 @@
         }
       }
     },
+    "/player/ad-reward/claim": {
+      "post": {
+        "tags": [
+          "player"
+        ],
+        "summary": "Ödüllü reklam (mağaza): +100 altın; 24 saatte en çok 5, aşılırsa 409 AD_REWARD_LIMIT; claim_id tekrarı çift ödül vermez.",
+        "operationId": "post_player_ad_reward_claim",
+        "security": [
+          {
+            "firebase": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Başarılı",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "success"
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "coins": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "coins"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "message",
+                    "code"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "error"
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "nullable": true
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "claim_id": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "claim_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/player/lucky-box/claim": {
       "post": {
         "tags": [
@@ -5025,6 +5153,9 @@
                             "avatar": {
                               "nullable": true,
                               "type": "string"
+                            },
+                            "no_ads": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -5045,7 +5176,8 @@
                             "mega_shots",
                             "rocket_shots",
                             "nickname",
-                            "avatar"
+                            "avatar",
+                            "no_ads"
                           ],
                           "additionalProperties": false
                         },

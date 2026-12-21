@@ -10,7 +10,7 @@ const SHOT_COLUMNS = { triple: 'triple_shots', giant: 'giant_shots', mega: 'mega
  */
 function createPlayerRepository(db) {
   const COLS = `user_id, coins, current_world_id, current_level_id, total_stars, equipped_cannon_id, equipped_ball_id,
-                tutorial_completed, triple_shots, giant_shots, mega_shots, rocket_shots, nickname, avatar, best_level, best_level_at`;
+                tutorial_completed, triple_shots, giant_shots, mega_shots, rocket_shots, nickname, avatar, best_level, best_level_at, no_ads`;
   return {
     /** Oyuncu satırı (PK) */
     find(userId, conn) {
@@ -159,6 +159,24 @@ function createPlayerRepository(db) {
     insertDailyChestClaim(userId, claimId, r, conn) {
       return db.run('INSERT INTO daily_chest_claims (user_id, claim_id, coins, giant, rocket) VALUES (?, ?, ?, ?, ?)',
         [userId, claimId, r.coins, r.giant, r.rocket], conn);
+    },
+    /** Reklam ödülü: bu claim_id zaten işlendi mi */
+    async hasAdRewardClaim(userId, claimId, conn) {
+      const rows = await db.query('SELECT 1 FROM ad_reward_claims WHERE user_id = ? AND claim_id = ? LIMIT 1',
+        [userId, claimId], conn);
+      return rows.length > 0;
+    },
+    /** Son [hours] saatte alınan reklam ödülü sayısı */
+    async recentAdRewardClaims(userId, hours, conn) {
+      const r = await db.one(
+        `SELECT COUNT(*) AS n FROM ad_reward_claims
+         WHERE user_id = ? AND created_at > NOW(3) - INTERVAL ? HOUR`,
+        [userId, hours], conn);
+      return Number(r?.n ?? 0);
+    },
+    insertAdRewardClaim(userId, claimId, coins, conn) {
+      return db.run('INSERT INTO ad_reward_claims (user_id, claim_id, coins) VALUES (?, ?, ?)',
+        [userId, claimId, coins], conn);
     },
     /** Şanslı Kutu: bu kutu (claim_id) zaten açıldı mı */
     async hasLuckyBoxClaim(userId, claimId, conn) {
